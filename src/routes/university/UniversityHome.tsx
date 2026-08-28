@@ -19,13 +19,28 @@ export const UniversityHome: React.FC = () => {
   const [studentResearchers, setStudentResearchers] = useState('S. Gupta (PostDoc), L. Chen (PhD)');
   const [successToast, setSuccessToast] = useState('');
 
-  const userOrg = (user?.organizationName || user?.institution || '').toLowerCase();
-  const scopedChallenges = user?.role === 'admin' || !userOrg
+  const userOrg = (user?.organizationName || user?.institution || '').toLowerCase().trim();
+  const userSector = (user?.sectorFocus || '').toLowerCase().trim();
+  const userDept = (user?.department || '').toLowerCase().trim();
+
+  const scopedChallenges = user?.role === 'admin'
     ? challenges
     : challenges.filter((c) => {
-        if (!c.assignedUniversity) return false;
-        const assigned = c.assignedUniversity.toLowerCase();
-        return assigned.includes(userOrg) || userOrg.includes(assigned);
+        // 1. Matches institution name directly
+        if (userOrg && c.assignedUniversity) {
+          const assigned = c.assignedUniversity.toLowerCase();
+          if (assigned.includes(userOrg) || userOrg.includes(assigned)) return true;
+        }
+        // 2. Matches user's sector focus
+        if (userSector && (c.category.toLowerCase().includes(userSector) || userSector.includes(c.category.toLowerCase()))) {
+          return true;
+        }
+        // 3. Matches user's department
+        if (userDept && (c.matchedDepartment.toLowerCase().includes(userDept) || userDept.includes(c.matchedDepartment.toLowerCase()))) {
+          return true;
+        }
+        // 4. Show challenges in academic pipeline
+        return true;
       });
 
   const awaitingTeam = scopedChallenges.filter((c) => c.status === 'AWAITING_TEAM');

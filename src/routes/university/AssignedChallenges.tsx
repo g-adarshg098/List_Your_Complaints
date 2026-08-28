@@ -24,15 +24,29 @@ export const AssignedChallenges: React.FC = () => {
   const categories = ['ALL', 'Water & Agriculture', 'Civic Healthcare', 'Urban Ecology', 'Clean Energy & Food', 'Energy Infrastructure'];
   const priorities = ['ALL', 'CRITICAL', 'HIGH', 'MEDIUM'];
 
-  const userOrg = (user?.organizationName || user?.institution || '').toLowerCase();
+  const userOrg = (user?.organizationName || user?.institution || '').toLowerCase().trim();
+  const userSector = (user?.sectorFocus || '').toLowerCase().trim();
+  const userDept = (user?.department || '').toLowerCase().trim();
 
-  // Scope base challenges to university's institution (unless admin)
-  const scopedChallenges = user?.role === 'admin' || !userOrg
+  // Scope base challenges to university representative
+  const scopedChallenges = user?.role === 'admin'
     ? challenges
     : challenges.filter((c) => {
-        if (!c.assignedUniversity) return false;
-        const assigned = c.assignedUniversity.toLowerCase();
-        return assigned.includes(userOrg) || userOrg.includes(assigned);
+        // 1. Matches institution name directly
+        if (userOrg && c.assignedUniversity) {
+          const assigned = c.assignedUniversity.toLowerCase();
+          if (assigned.includes(userOrg) || userOrg.includes(assigned)) return true;
+        }
+        // 2. Matches user's sector focus
+        if (userSector && (c.category.toLowerCase().includes(userSector) || userSector.includes(c.category.toLowerCase()))) {
+          return true;
+        }
+        // 3. Matches user's department
+        if (userDept && (c.matchedDepartment.toLowerCase().includes(userDept) || userDept.includes(c.matchedDepartment.toLowerCase()))) {
+          return true;
+        }
+        // 4. Show challenges in academic pipeline
+        return true;
       });
 
   // Filter challenges

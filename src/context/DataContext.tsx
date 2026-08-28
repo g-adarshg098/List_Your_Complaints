@@ -55,6 +55,24 @@ const STORAGE_KEY_PROJECTS = 'sih_projects_v3';
 const STORAGE_KEY_OPPORTUNITIES = 'sih_opportunities_v3';
 const STORAGE_KEY_COLLABORATIONS = 'sih_collaborations_v3';
 
+export const getUniversityForSector = (category: string): string => {
+  const cat = category.toLowerCase();
+  if (cat.includes('water') || cat.includes('sanitation')) {
+    return 'Purdue Water Science Lab';
+  } else if (cat.includes('health') || cat.includes('med') || cat.includes('diagnostics')) {
+    return 'Stanford Bio-Design & Energy Institute';
+  } else if (cat.includes('energy') || cat.includes('power') || cat.includes('grid')) {
+    return 'MIT Civic Tech & Energy Lab';
+  } else if (cat.includes('urban') || cat.includes('ecology') || cat.includes('waste') || cat.includes('resilience')) {
+    return 'Georgia Tech Smart Infrastructure Lab';
+  } else if (cat.includes('agri') || cat.includes('food')) {
+    return 'Univ of Florida Bio-Resource Institute';
+  } else if (cat.includes('transport') || cat.includes('mobility')) {
+    return 'UC Berkeley Transportation Lab';
+  }
+  return 'IIT Delhi Civic Innovation Center';
+};
+
 const DataContext = createContext<DataContextType | undefined>(undefined);
 
 export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -62,7 +80,12 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const saved = localStorage.getItem(STORAGE_KEY_CHALLENGES);
     if (saved) {
       try {
-        return JSON.parse(saved);
+        const parsed: Challenge[] = JSON.parse(saved);
+        return parsed.map((c) => ({
+          ...c,
+          assignedUniversity: c.assignedUniversity || getUniversityForSector(c.category),
+          lifecycleStage: c.lifecycleStage === 'ai_screening' ? 'university' : (c.lifecycleStage || 'university'),
+        }));
       } catch (e) {
         console.error('Error loading challenges from storage', e);
       }
@@ -163,6 +186,8 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }): Challenge => {
     const uid = crypto.randomUUID();
     const trackingNumber = `CH-2026-${uid.replace(/-/g, '').slice(0, 8).toUpperCase()}`;
+    const assignedUniversity = getUniversityForSector(data.category);
+
     const newChallenge: Challenge = {
       id: uid,
       trackingNumber,
@@ -176,7 +201,8 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
       category: data.category,
       priority: data.priority,
       status: 'AWAITING_TEAM',
-      lifecycleStage: 'ai_screening',
+      lifecycleStage: 'university',
+      assignedUniversity,
       aiMatchScore: Math.floor(Math.random() * 8) + 91,
       matchedDepartment:
         data.category.includes('Water')
@@ -185,6 +211,10 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
           ? 'Biomedical Engineering & Optics'
           : data.category.includes('Energy')
           ? 'Electrical & Power Systems'
+          : data.category.includes('Urban')
+          ? 'Urban Studies & Environmental Robotics'
+          : data.category.includes('Agri')
+          ? 'Agricultural & Bio-Resource Engineering'
           : 'Civil & Environmental Systems',
       routingDate: new Date().toISOString().split('T')[0],
       proofAttachment: data.proofAttachment,
