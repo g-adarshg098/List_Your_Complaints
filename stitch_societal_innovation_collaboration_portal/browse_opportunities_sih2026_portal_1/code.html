@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SOCIETAL INNOVATION PORTAL - Browse Opportunities</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Newsreader:opsz,wght@6..72,400;500;600&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-container": "#5e9e79",
+                        "on-secondary-fixed": "#410000",
+                        "on-surface": "#1c1c16",
+                        "outline": "#75777e",
+                        "on-secondary": "#ffffff",
+                        "tertiary": "#001a0d",
+                        "outline-variant": "#c5c6ce",
+                        "surface-container": "#f1eee4",
+                        "surface-tint": "#505f7b",
+                        "surface-bright": "#fcf9ef",
+                        "surface-dim": "#dddad0",
+                        "error": "#ba1a1a",
+                        "on-primary-container": "#8391b1",
+                        "surface-container-high": "#ebe8de",
+                        "primary": "#05152e",
+                        "on-tertiary-fixed-variant": "#095133",
+                        "on-background": "#1c1c16",
+                        "inverse-on-surface": "#f4f1e7",
+                        "on-tertiary-fixed": "#002111",
+                        "on-tertiary": "#ffffff",
+                        "background": "#fcf9ef",
+                        "on-secondary-container": "#741910",
+                        "on-primary-fixed-variant": "#384762",
+                        "surface-variant": "#e5e2d9",
+                        "tertiary-fixed-dim": "#93d5ad",
+                        "surface-container-highest": "#e5e2d9",
+                        "surface-container-low": "#f7f3e9",
+                        "surface": "#fcf9ef",
+                        "primary-fixed": "#d7e3ff",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed-dim": "#ffb4a8",
+                        "tertiary-fixed": "#aef1c8",
+                        "on-secondary-fixed-variant": "#83251a",
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#ff816e",
+                        "on-surface-variant": "#44474d",
+                        "tertiary-container": "#00311c",
+                        "primary-fixed-dim": "#b8c7e8",
+                        "on-primary-fixed": "#0b1b35",
+                        "on-error": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed": "#ffdad4",
+                        "inverse-primary": "#b8c7e8",
+                        "primary-container": "#1b2a44",
+                        "inverse-surface": "#31312a",
+                        "secondary": "#a33c2f"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "unit": "4px",
+                        "ledger-row": "48px",
+                        "margin": "32px"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["Newsreader", "serif"],
+                        "body-lg": ["Public Sans", "sans-serif"],
+                        "body-sm": ["Public Sans", "sans-serif"],
+                        "body-md": ["Public Sans", "sans-serif"],
+                        "display-lg": ["Newsreader", "serif"],
+                        "stat-lg": ["IBM Plex Mono", "monospace"],
+                        "label-mono": ["IBM Plex Mono", "monospace"],
+                        "headline-md": ["Newsreader", "serif"]
+                    },
+                    "fontSize": {
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+                        "stat-lg": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "label-mono": ["13px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-md": ["28px", { "lineHeight": "36px", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        /* Base styles */
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Material Symbols Outline */
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        
+        .divider-hairline {
+            height: 1px;
+            background-color: #C9C3B4;
+            width: 100%;
+        }
+
+        .border-hairline {
+            border-color: #C9C3B4;
+        }
+    </style>
+</head>
+<body class="flex bg-background min-h-screen font-body-md">
+<!-- SideNavBar (from JSON) -->
+<nav class="hidden md:flex flex-col h-screen fixed left-0 top-0 py-6 w-64 bg-primary text-on-primary border-r border-hairline z-20">
+<div class="px-6 mb-8">
+<div class="flex items-center gap-3 mb-6">
+<img alt="Government Seal Emblem" class="w-10 h-10 object-contain" data-alt="A detailed digital illustration of an official government seal or emblem for a societal innovation portal. The emblem features minimalist geometric patterns, institutional formalism, and a classic navy and gold color scheme, conveying authority and enduring records." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDV4R_BXnokrrfiBahvnb8fUoY5AoMngQEN8eHssH3UuXD6LhnNP-gorl9HQ2lVtVM19NWNC52BwnowqZq_vhowzB47-DuicFmTpoknnd41dP-BZ18Bq78GWbL1J1JPIJcGHdpSG8iP8tSJg9HvHlD1dNrvv4XBJQrLsUAaOqUNilWCaLYXNMGuFYrKltPwquX_sFnqpx5sLEJrRUAVki5qSnG4XnlmJYs_CJFMJMyW5l_eaxB1V9I"/>
+<div>
+<h1 class="font-headline-sm text-headline-sm text-on-primary">SIH2026</h1>
+<p class="font-body-sm text-body-sm text-on-primary/70">Institutional Portal</p>
+</div>
+</div>
+<button class="w-full bg-secondary text-on-secondary font-label-mono text-label-mono py-3 px-4 rounded hover:bg-secondary/90 transition-colors flex justify-center items-center gap-2">
+<span class="material-symbols-outlined" style="font-size: 18px;">add</span>
+                New Entry
+            </button>
+</div>
+<div class="flex-1 overflow-y-auto px-4">
+<ul class="space-y-1">
+<li>
+<a class="flex items-center gap-3 text-on-primary/70 hover:text-on-primary hover:bg-primary-fixed-variant/20 rounded-lg mx-2 my-1 px-3 py-2 transition-all duration-200 ease-in-out font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">account_balance</span>
+                        Registry Home
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-3 bg-primary-container text-on-primary-container rounded-lg mx-2 my-1 px-3 py-2 transition-all duration-200 ease-in-out font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">history_edu</span>
+                        Innovation Ledger
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-3 text-on-primary/70 hover:text-on-primary hover:bg-primary-fixed-variant/20 rounded-lg mx-2 my-1 px-3 py-2 transition-all duration-200 ease-in-out font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">handshake</span>
+                        Collaboration Records
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-3 text-on-primary/70 hover:text-on-primary hover:bg-primary-fixed-variant/20 rounded-lg mx-2 my-1 px-3 py-2 transition-all duration-200 ease-in-out font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">account_tree</span>
+                        Institutional Assets
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-3 text-on-primary/70 hover:text-on-primary hover:bg-primary-fixed-variant/20 rounded-lg mx-2 my-1 px-3 py-2 transition-all duration-200 ease-in-out font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">fact_check</span>
+                        Audit Logs
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-3 text-on-primary/70 hover:text-on-primary hover:bg-primary-fixed-variant/20 rounded-lg mx-2 my-1 px-3 py-2 transition-all duration-200 ease-in-out font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">settings</span>
+                        Settings
+                    </a>
+</li>
+</ul>
+</div>
+<div class="px-4 mt-auto border-t border-hairline/30 pt-4">
+<ul class="space-y-1">
+<li>
+<a class="flex items-center gap-3 text-on-primary/70 hover:text-on-primary hover:bg-primary-fixed-variant/20 rounded-lg mx-2 my-1 px-3 py-2 transition-all duration-200 ease-in-out font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">description</span>
+                        Documentation
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-3 text-on-primary/70 hover:text-on-primary hover:bg-primary-fixed-variant/20 rounded-lg mx-2 my-1 px-3 py-2 transition-all duration-200 ease-in-out font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">help_center</span>
+                        Support
+                    </a>
+</li>
+</ul>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 md:ml-64 flex flex-col min-h-screen max-w-[1280px] mx-auto w-full">
+<!-- TopAppBar (from JSON) -->
+<header class="docked full-width top-0 bg-background border-b border-hairline z-10 sticky">
+<div class="flex justify-between items-center w-full px-margin py-4 max-w-[1280px] mx-auto">
+<div class="flex items-center gap-4">
+<button class="md:hidden text-primary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<span class="font-headline-sm text-headline-sm font-bold text-primary tracking-tight">SOCIETAL INNOVATION PORTAL</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant" style="font-size: 20px;">search</span>
+<input class="pl-3 pr-10 py-1.5 border border-hairline bg-surface focus:border-primary focus:ring-0 text-sm font-body-sm w-64 rounded-none shadow-none" placeholder="Search registry..." type="text"/>
+</div>
+<button class="text-primary hover:bg-surface-container-high transition-colors p-2 rounded-full opacity-80 duration-150">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-primary hover:bg-surface-container-high transition-colors p-2 rounded-full opacity-80 duration-150">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</div>
+<!-- Mobile Search -->
+<div class="sm:hidden px-margin pb-4 w-full">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant" style="font-size: 20px;">search</span>
+<input class="pl-3 pr-10 py-1.5 border border-hairline bg-surface focus:border-primary focus:ring-0 text-sm font-body-sm w-full rounded-none shadow-none" placeholder="Search registry..." type="text"/>
+</div>
+</div>
+</header>
+<!-- Canvas -->
+<main class="flex-1 p-margin flex flex-col gap-8">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h2 class="font-display-lg text-display-lg text-primary mb-2">Browse Opportunities</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Review and engage with current institutional collaboration requests.</p>
+</div>
+<div class="flex gap-2">
+<button class="flex items-center gap-2 border-[1.5px] border-primary text-primary px-4 py-2 rounded text-sm font-label-mono hover:bg-primary/5 transition-colors">
+<span class="material-symbols-outlined" style="font-size: 18px;">filter_list</span>
+                        Filter Registry
+                    </button>
+<button class="flex items-center gap-2 border-[1.5px] border-primary text-primary px-4 py-2 rounded text-sm font-label-mono hover:bg-primary/5 transition-colors">
+<span class="material-symbols-outlined" style="font-size: 18px;">download</span>
+                        Export Ledger
+                    </button>
+</div>
+</div>
+<div class="divider-hairline"></div>
+<!-- Ledger Table -->
+<div class="w-full overflow-x-auto">
+<table class="w-full text-left border-collapse min-w-[800px]">
+<thead>
+<tr class="bg-[#C9C3B4]/20 font-label-mono text-label-mono text-on-surface uppercase tracking-wider">
+<th class="py-3 px-4 w-16">IDX</th>
+<th class="py-3 px-4">Opportunity Reference</th>
+<th class="py-3 px-4">Engagement Type</th>
+<th class="py-3 px-4">Priority / Status</th>
+<th class="py-3 px-4">Deadline</th>
+<th class="py-3 px-4 text-right">Action</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md">
+<!-- Row 01 -->
+<tr class="border-b border-hairline h-[48px] hover:bg-surface-container-low transition-colors">
+<td class="py-2 px-4 font-label-mono text-label-mono text-on-surface-variant">01</td>
+<td class="py-2 px-4">
+<div class="font-medium text-primary">Urban Infrastructure Resilience Study</div>
+<div class="font-label-mono text-label-mono text-on-surface-variant text-xs mt-1">REF: UIR-2024-08A</div>
+</td>
+<td class="py-2 px-4">
+<span class="bg-surface-dim px-2 py-1 border border-hairline font-label-mono text-[11px] uppercase">Research Grant</span>
+</td>
+<td class="py-2 px-4">
+<div class="inline-flex items-center gap-1.5 px-2 py-0.5 border border-[#ba1a1a] bg-[#ba1a1a]/5 text-[#ba1a1a] font-label-mono text-[11px] uppercase">
+<span class="material-symbols-outlined" style="font-size: 14px; font-variation-settings: 'FILL' 1;">priority_high</span>
+                                    High Priority
+                                </div>
+</td>
+<td class="py-2 px-4 font-label-mono text-label-mono text-on-surface">Oct 15, 2024</td>
+<td class="py-2 px-4 text-right">
+<button class="border-[1.5px] border-primary text-primary px-3 py-1.5 rounded font-label-mono text-[12px] hover:bg-primary/5 transition-colors whitespace-nowrap">
+                                    Express Interest
+                                </button>
+</td>
+</tr>
+<!-- Row 02 -->
+<tr class="border-b border-hairline h-[48px] hover:bg-surface-container-low transition-colors">
+<td class="py-2 px-4 font-label-mono text-label-mono text-on-surface-variant">02</td>
+<td class="py-2 px-4">
+<div class="font-medium text-primary">Digital Identity Framework Implementation</div>
+<div class="font-label-mono text-label-mono text-on-surface-variant text-xs mt-1">REF: DIF-2024-11C</div>
+</td>
+<td class="py-2 px-4">
+<span class="bg-surface-dim px-2 py-1 border border-hairline font-label-mono text-[11px] uppercase">Tech Partnership</span>
+</td>
+<td class="py-2 px-4">
+<div class="inline-flex items-center gap-1.5 px-2 py-0.5 border border-[#095133] bg-[#095133]/5 text-[#095133] font-label-mono text-[11px] uppercase">
+<span class="material-symbols-outlined" style="font-size: 14px;">check_circle</span>
+                                    Standard
+                                </div>
+</td>
+<td class="py-2 px-4 font-label-mono text-label-mono text-on-surface">Nov 01, 2024</td>
+<td class="py-2 px-4 text-right">
+<button class="border-[1.5px] border-primary text-primary px-3 py-1.5 rounded font-label-mono text-[12px] hover:bg-primary/5 transition-colors whitespace-nowrap">
+                                    Express Interest
+                                </button>
+</td>
+</tr>
+<!-- Row 03 -->
+<tr class="border-b border-hairline h-[48px] hover:bg-surface-container-low transition-colors">
+<td class="py-2 px-4 font-label-mono text-label-mono text-on-surface-variant">03</td>
+<td class="py-2 px-4">
+<div class="font-medium text-primary">Renewable Energy Micro-Grid Pilot</div>
+<div class="font-label-mono text-label-mono text-on-surface-variant text-xs mt-1">REF: REM-2024-02B</div>
+</td>
+<td class="py-2 px-4">
+<span class="bg-surface-dim px-2 py-1 border border-hairline font-label-mono text-[11px] uppercase">Pilot Project</span>
+</td>
+<td class="py-2 px-4">
+<div class="inline-flex items-center gap-1.5 px-2 py-0.5 border border-[#741910] bg-[#741910]/5 text-[#741910] font-label-mono text-[11px] uppercase">
+<span class="material-symbols-outlined" style="font-size: 14px; font-variation-settings: 'FILL' 1;">warning</span>
+                                    Urgent Need
+                                </div>
+</td>
+<td class="py-2 px-4 font-label-mono text-label-mono text-on-surface">Sep 30, 2024</td>
+<td class="py-2 px-4 text-right">
+<button class="border-[1.5px] border-primary text-primary px-3 py-1.5 rounded font-label-mono text-[12px] hover:bg-primary/5 transition-colors whitespace-nowrap">
+                                    Express Interest
+                                </button>
+</td>
+</tr>
+<!-- Row 04 -->
+<tr class="border-b border-hairline h-[48px] hover:bg-surface-container-low transition-colors">
+<td class="py-2 px-4 font-label-mono text-label-mono text-on-surface-variant">04</td>
+<td class="py-2 px-4">
+<div class="font-medium text-primary">Public Health Data Analytics Platform</div>
+<div class="font-label-mono text-label-mono text-on-surface-variant text-xs mt-1">REF: PHD-2024-09D</div>
+</td>
+<td class="py-2 px-4">
+<span class="bg-surface-dim px-2 py-1 border border-hairline font-label-mono text-[11px] uppercase">Service Contract</span>
+</td>
+<td class="py-2 px-4">
+<div class="inline-flex items-center gap-1.5 px-2 py-0.5 border border-[#505f7b] bg-[#505f7b]/5 text-[#505f7b] font-label-mono text-[11px] uppercase">
+<span class="material-symbols-outlined" style="font-size: 14px;">info</span>
+                                    Reviewing
+                                </div>
+</td>
+<td class="py-2 px-4 font-label-mono text-label-mono text-on-surface">Dec 15, 2024</td>
+<td class="py-2 px-4 text-right">
+<button class="border-[1.5px] border-primary text-primary px-3 py-1.5 rounded font-label-mono text-[12px] hover:bg-primary/5 transition-colors whitespace-nowrap opacity-50 cursor-not-allowed" disabled="">
+                                    Express Interest
+                                </button>
+</td>
+</tr>
+<!-- Row 05 -->
+<tr class="border-b border-hairline h-[48px] hover:bg-surface-container-low transition-colors">
+<td class="py-2 px-4 font-label-mono text-label-mono text-on-surface-variant">05</td>
+<td class="py-2 px-4">
+<div class="font-medium text-primary">Civic Engagement Mobile Application Design</div>
+<div class="font-label-mono text-label-mono text-on-surface-variant text-xs mt-1">REF: CED-2025-01E</div>
+</td>
+<td class="py-2 px-4">
+<span class="bg-surface-dim px-2 py-1 border border-hairline font-label-mono text-[11px] uppercase">UI/UX Design</span>
+</td>
+<td class="py-2 px-4">
+<div class="inline-flex items-center gap-1.5 px-2 py-0.5 border border-[#095133] bg-[#095133]/5 text-[#095133] font-label-mono text-[11px] uppercase">
+<span class="material-symbols-outlined" style="font-size: 14px;">check_circle</span>
+                                    Standard
+                                </div>
+</td>
+<td class="py-2 px-4 font-label-mono text-label-mono text-on-surface">Jan 20, 2025</td>
+<td class="py-2 px-4 text-right">
+<button class="border-[1.5px] border-primary text-primary px-3 py-1.5 rounded font-label-mono text-[12px] hover:bg-primary/5 transition-colors whitespace-nowrap">
+                                    Express Interest
+                                </button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="flex justify-between items-center mt-4 font-label-mono text-label-mono text-on-surface-variant">
+<span>Displaying 01 - 05 of 142 Records</span>
+<div class="flex gap-2">
+<button class="p-2 border border-hairline hover:bg-surface-container-high transition-colors rounded"><span class="material-symbols-outlined" style="font-size: 18px;">chevron_left</span></button>
+<button class="p-2 border border-primary bg-primary/5 text-primary rounded">1</button>
+<button class="p-2 border border-hairline hover:bg-surface-container-high transition-colors rounded">2</button>
+<button class="p-2 border border-hairline hover:bg-surface-container-high transition-colors rounded">3</button>
+<button class="p-2 border border-hairline hover:bg-surface-container-high transition-colors rounded"><span class="material-symbols-outlined" style="font-size: 18px;">chevron_right</span></button>
+</div>
+</div>
+</main>
+</div>
+</body></html>

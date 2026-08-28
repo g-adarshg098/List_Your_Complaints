@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>University Representative Home</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Newsreader:wght@400;500;600;700&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-container": "#5e9e79",
+                    "on-secondary-fixed": "#410000",
+                    "on-surface": "#1c1c16",
+                    "outline": "#75777e",
+                    "on-secondary": "#ffffff",
+                    "tertiary": "#001a0d",
+                    "outline-variant": "#c5c6ce",
+                    "surface-container": "#f1eee4",
+                    "surface-tint": "#505f7b",
+                    "surface-bright": "#fcf9ef",
+                    "surface-dim": "#dddad0",
+                    "error": "#ba1a1a",
+                    "on-primary-container": "#8391b1",
+                    "surface-container-high": "#ebe8de",
+                    "primary": "#05152e",
+                    "on-tertiary-fixed-variant": "#095133",
+                    "on-background": "#1c1c16",
+                    "inverse-on-surface": "#f4f1e7",
+                    "on-tertiary-fixed": "#002111",
+                    "on-tertiary": "#ffffff",
+                    "background": "#fcf9ef",
+                    "on-secondary-container": "#741910",
+                    "on-primary-fixed-variant": "#384762",
+                    "surface-variant": "#e5e2d9",
+                    "tertiary-fixed-dim": "#93d5ad",
+                    "surface-container-highest": "#e5e2d9",
+                    "surface-container-low": "#f7f3e9",
+                    "surface": "#fcf9ef",
+                    "primary-fixed": "#d7e3ff",
+                    "on-error-container": "#93000a",
+                    "secondary-fixed-dim": "#ffb4a8",
+                    "tertiary-fixed": "#aef1c8",
+                    "on-secondary-fixed-variant": "#83251a",
+                    "on-primary": "#ffffff",
+                    "secondary-container": "#ff816e",
+                    "on-surface-variant": "#44474d",
+                    "tertiary-container": "#00311c",
+                    "primary-fixed-dim": "#b8c7e8",
+                    "on-primary-fixed": "#0b1b35",
+                    "on-error": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed": "#ffdad4",
+                    "inverse-primary": "#b8c7e8",
+                    "primary-container": "#1b2a44",
+                    "inverse-surface": "#31312a",
+                    "secondary": "#a33c2f"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "unit": "4px",
+                    "ledger-row": "48px",
+                    "margin": "32px"
+            },
+            "fontFamily": {
+                    "headline-sm": [
+                            "Newsreader"
+                    ],
+                    "body-lg": [
+                            "Public Sans"
+                    ],
+                    "body-sm": [
+                            "Public Sans"
+                    ],
+                    "body-md": [
+                            "Public Sans"
+                    ],
+                    "display-lg": [
+                            "Newsreader"
+                    ],
+                    "stat-lg": [
+                            "IBM Plex Mono"
+                    ],
+                    "label-mono": [
+                            "IBM Plex Mono"
+                    ],
+                    "headline-md": [
+                            "Newsreader"
+                    ]
+            },
+            "fontSize": {
+                    "headline-sm": [
+                            "20px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "body-lg": [
+                            "18px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "body-sm": [
+                            "14px",
+                            {
+                                    "lineHeight": "20px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "body-md": [
+                            "16px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "display-lg": [
+                            "40px",
+                            {
+                                    "lineHeight": "48px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "stat-lg": [
+                            "24px",
+                            {
+                                    "lineHeight": "32px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "label-mono": [
+                            "13px",
+                            {
+                                    "lineHeight": "16px",
+                                    "letterSpacing": "0.05em",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "headline-md": [
+                            "28px",
+                            {
+                                    "lineHeight": "36px",
+                                    "fontWeight": "500"
+                            }
+                    ]
+            }
+    },
+        },
+      }
+    </script>
+<style>
+        .divider-hairline {
+            border-bottom: 1px solid #C9C3B4;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased flex flex-col min-h-screen">
+<header class="bg-background dark:bg-background border-b border-outline-variant dark:border-outline flat no shadows flex justify-between items-center w-full px-margin py-4 max-w-[1280px] mx-auto z-10 divider-hairline">
+<div class="flex items-center gap-4">
+<div class="md:hidden">
+<span class="material-symbols-outlined text-primary cursor-pointer" data-icon="menu">menu</span>
+</div>
+<div class="font-headline-sm text-headline-sm font-bold text-primary dark:text-primary-fixed tracking-tight">SOCIETAL INNOVATION PORTAL</div>
+</div>
+<div class="flex-1 max-w-md mx-8 hidden md:block">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+<input class="w-full bg-surface-container-high border-none rounded-sm py-2 pl-10 pr-4 font-body-md text-body-md text-on-surface focus:ring-1 focus:ring-primary placeholder:text-outline-variant" placeholder="Search registry..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4 text-primary dark:text-primary-fixed">
+<button class="hover:bg-surface-container-high transition-colors p-2 rounded-sm opacity-80 duration-150">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="hover:bg-surface-container-high transition-colors p-2 rounded-sm opacity-80 duration-150">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</header>
+<nav class="bg-primary dark:bg-primary-container text-on-primary dark:text-on-primary-container hidden md:block">
+<div class="max-w-[1280px] mx-auto px-margin">
+<ul class="flex items-center gap-8 py-3 overflow-x-auto whitespace-nowrap">
+<li>
+<a class="flex items-center gap-2 font-body-md text-body-md text-on-primary hover:text-on-primary/80 transition-colors font-medium" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="account_balance">account_balance</span>
+<span>Registry Home</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-2 font-body-md text-body-md text-on-primary/80 hover:text-on-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="history_edu">history_edu</span>
+<span>Innovation Ledger</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-2 font-body-md text-body-md text-on-primary/80 hover:text-on-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="handshake">handshake</span>
+<span>Collaboration Records</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-2 font-body-md text-body-md text-on-primary/80 hover:text-on-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="account_tree">account_tree</span>
+<span>Institutional Assets</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-2 font-body-md text-body-md text-on-primary/80 hover:text-on-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="fact_check">fact_check</span>
+<span>Audit Logs</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-2 font-body-md text-body-md text-on-primary/80 hover:text-on-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="settings">settings</span>
+<span>Settings</span>
+</a>
+</li>
+</ul>
+</div>
+</nav>
+<main class="flex-1 flex flex-col w-full max-w-[1280px] mx-auto">
+<div class="w-full p-4 md:p-margin flex-1">
+<div class="mb-8">
+<nav aria-label="Breadcrumb" class="flex text-sm text-outline mb-2 font-label-mono text-label-mono">
+<ol class="inline-flex items-center space-x-1 md:space-x-3">
+<li class="inline-flex items-center">
+<a class="inline-flex items-center hover:text-primary transition-colors" href="#">
+                        Registry Home
+                      </a>
+</li>
+</ol>
+</nav>
+<h2 class="font-display-lg text-display-lg text-primary tracking-tight">University Representative Overview</h2>
+</div>
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+<div class="p-6 border border-outline-variant bg-surface-container-lowest">
+<p class="font-label-mono text-label-mono text-outline mb-2 uppercase tracking-wider">Assigned Challenges</p>
+<div class="font-stat-lg text-stat-lg text-primary">024</div>
+</div>
+<div class="p-6 border border-outline-variant bg-surface-container-lowest">
+<p class="font-label-mono text-label-mono text-outline mb-2 uppercase tracking-wider">Active Projects</p>
+<div class="font-stat-lg text-stat-lg text-primary">018</div>
+</div>
+<div class="p-6 border border-outline-variant bg-surface-container-lowest">
+<p class="font-label-mono text-label-mono text-outline mb-2 uppercase tracking-wider">Proposals Under Review</p>
+<div class="font-stat-lg text-stat-lg text-primary">007</div>
+</div>
+</section>
+<section>
+<div class="flex justify-between items-end mb-6 divider-hairline pb-2">
+<h3 class="font-headline-md text-headline-md text-primary">Challenges Awaiting Team Formation</h3>
+<a class="font-label-mono text-label-mono text-secondary hover:underline uppercase tracking-wider" href="#">View All Ledger</a>
+</div>
+<div class="w-full overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-[#C9C3B4]/20 font-label-mono text-label-mono text-primary border-b border-[#C9C3B4]">
+<th class="p-4 font-semibold w-16">IDX</th>
+<th class="p-4 font-semibold">Challenge Title</th>
+<th class="p-4 font-semibold">Department</th>
+<th class="p-4 font-semibold">Deadline</th>
+<th class="p-4 font-semibold text-right">Status</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md text-on-surface">
+<tr class="h-ledger-row border-b border-[#C9C3B4] hover:bg-surface-container-low transition-colors">
+<td class="p-4 font-label-mono text-label-mono text-outline">01</td>
+<td class="p-4 font-medium">Urban Traffic Optimization Algorithm</td>
+<td class="p-4 text-on-surface-variant">Dept. of Transportation</td>
+<td class="p-4 font-label-mono text-label-mono">2026-10-15</td>
+<td class="p-4 text-right">
+<span class="inline-flex items-center gap-1.5 border border-tertiary-fixed text-tertiary-container bg-tertiary-fixed-dim/20 px-2 py-0.5 font-label-mono text-[11px] uppercase tracking-wider rounded-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed"></span>
+                                        Pending Assignment
+                                    </span>
+</td>
+</tr>
+<tr class="h-ledger-row border-b border-[#C9C3B4] hover:bg-surface-container-low transition-colors">
+<td class="p-4 font-label-mono text-label-mono text-outline">02</td>
+<td class="p-4 font-medium">Water Quality Monitoring System</td>
+<td class="p-4 text-on-surface-variant">Ministry of Environment</td>
+<td class="p-4 font-label-mono text-label-mono">2026-11-01</td>
+<td class="p-4 text-right">
+<span class="inline-flex items-center gap-1.5 border border-secondary text-on-secondary-container bg-secondary-container/20 px-2 py-0.5 font-label-mono text-[11px] uppercase tracking-wider rounded-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                                        Action Required
+                                    </span>
+</td>
+</tr>
+<tr class="h-ledger-row border-b border-[#C9C3B4] hover:bg-surface-container-low transition-colors">
+<td class="p-4 font-label-mono text-label-mono text-outline">03</td>
+<td class="p-4 font-medium">Predictive Healthcare Analytics Platform</td>
+<td class="p-4 text-on-surface-variant">Health Services Board</td>
+<td class="p-4 font-label-mono text-label-mono">2026-11-20</td>
+<td class="p-4 text-right">
+<span class="inline-flex items-center gap-1.5 border border-tertiary-fixed text-tertiary-container bg-tertiary-fixed-dim/20 px-2 py-0.5 font-label-mono text-[11px] uppercase tracking-wider rounded-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed"></span>
+                                        Pending Assignment
+                                    </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+</main>
+<footer class="bg-surface-container border-t border-outline-variant w-full mt-auto">
+<div class="max-w-[1280px] mx-auto px-margin py-8 flex flex-col md:flex-row justify-between items-center gap-4">
+<div class="font-headline-sm text-headline-sm text-primary font-semibold">SIH2026 Portal</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">© 2026 SIH. All rights reserved.</div>
+<div class="flex gap-6 font-body-sm text-body-sm">
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Twitter</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">LinkedIn</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">GitHub</a>
+</div>
+</div>
+</footer>
+</body></html>

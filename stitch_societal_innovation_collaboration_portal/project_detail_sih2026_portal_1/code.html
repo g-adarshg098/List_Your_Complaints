@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>University – Project Detail</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;family=Public+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-tertiary-container": "#5e9e79",
+                      "on-secondary-fixed": "#410000",
+                      "on-surface": "#1c1c16",
+                      "outline": "#75777e",
+                      "on-secondary": "#ffffff",
+                      "tertiary": "#001a0d",
+                      "outline-variant": "#c5c6ce",
+                      "surface-container": "#f1eee4",
+                      "surface-tint": "#505f7b",
+                      "surface-bright": "#fcf9ef",
+                      "surface-dim": "#dddad0",
+                      "error": "#ba1a1a",
+                      "on-primary-container": "#8391b1",
+                      "surface-container-high": "#ebe8de",
+                      "primary": "#05152e",
+                      "on-tertiary-fixed-variant": "#095133",
+                      "on-background": "#1c1c16",
+                      "inverse-on-surface": "#f4f1e7",
+                      "on-tertiary-fixed": "#002111",
+                      "on-tertiary": "#ffffff",
+                      "background": "#fcf9ef",
+                      "on-secondary-container": "#741910",
+                      "on-primary-fixed-variant": "#384762",
+                      "surface-variant": "#e5e2d9",
+                      "tertiary-fixed-dim": "#93d5ad",
+                      "surface-container-highest": "#e5e2d9",
+                      "surface-container-low": "#f7f3e9",
+                      "surface": "#fcf9ef",
+                      "primary-fixed": "#d7e3ff",
+                      "on-error-container": "#93000a",
+                      "secondary-fixed-dim": "#ffb4a8",
+                      "tertiary-fixed": "#aef1c8",
+                      "on-secondary-fixed-variant": "#83251a",
+                      "on-primary": "#ffffff",
+                      "secondary-container": "#ff816e",
+                      "on-surface-variant": "#44474d",
+                      "tertiary-container": "#00311c",
+                      "primary-fixed-dim": "#b8c7e8",
+                      "on-primary-fixed": "#0b1b35",
+                      "on-error": "#ffffff",
+                      "surface-container-lowest": "#ffffff",
+                      "error-container": "#ffdad6",
+                      "secondary-fixed": "#ffdad4",
+                      "inverse-primary": "#b8c7e8",
+                      "primary-container": "#1b2a44",
+                      "inverse-surface": "#31312a",
+                      "secondary": "#a33c2f"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "gutter": "24px",
+                      "unit": "4px",
+                      "ledger-row": "48px",
+                      "margin": "32px"
+              },
+              "fontFamily": {
+                      "headline-sm": [
+                              "Newsreader"
+                      ],
+                      "body-lg": [
+                              "Public Sans"
+                      ],
+                      "body-sm": [
+                              "Public Sans"
+                      ],
+                      "body-md": [
+                              "Public Sans"
+                      ],
+                      "display-lg": [
+                              "Newsreader"
+                      ],
+                      "stat-lg": [
+                              "IBM Plex Mono"
+                      ],
+                      "label-mono": [
+                              "IBM Plex Mono"
+                      ],
+                      "headline-md": [
+                              "Newsreader"
+                      ]
+              },
+              "fontSize": {
+                      "headline-sm": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display-lg": [
+                              "40px",
+                              {
+                                      "lineHeight": "48px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "stat-lg": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-mono": [
+                              "13px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-md": [
+                              "28px",
+                              {
+                                      "lineHeight": "36px",
+                                      "fontWeight": "500"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+          .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+          }
+          .icon-fill-1 {
+              font-variation-settings: 'FILL' 1;
+          }
+          /* Custom hairline color based on guidance */
+          .border-hairline {
+              border-color: #C9C3B4;
+          }
+      </style>
+</head>
+<body class="bg-background text-on-surface font-body-md text-body-md min-h-screen flex selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- SideNavBar -->
+<nav class="hidden md:flex flex-col h-screen fixed left-0 top-0 py-6 bg-primary dark:bg-primary-container text-on-primary dark:text-on-primary-container docked left-0 h-full w-64 border-r border-outline-variant dark:border-outline flat no shadows Transition-all duration-200 ease-in-out z-40">
+<div class="px-margin mb-8">
+<div class="flex items-center gap-4 mb-6">
+<div class="w-10 h-10 bg-on-primary/10 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined">shield</span>
+</div>
+<div>
+<h1 class="font-headline-sm text-headline-sm text-on-primary m-0 p-0 leading-tight">SIH2026</h1>
+<p class="font-label-mono text-label-mono text-on-primary/70 m-0 p-0">Institutional Portal</p>
+</div>
+</div>
+<button class="w-full bg-on-primary text-primary font-label-mono text-label-mono py-3 px-4 rounded font-bold hover:bg-on-primary/90 transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                New Entry
+            </button>
+</div>
+<div class="flex-1 overflow-y-auto px-4 space-y-2">
+<a class="flex items-center gap-3 px-4 py-3 text-on-primary/70 hover:text-on-primary mx-2 my-1 hover:bg-primary-fixed-variant/20 rounded-lg transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:icon-fill-1">account_balance</span>
+<span class="font-body-md text-body-md">Registry Home</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-primary-container text-on-primary-container rounded-lg mx-2 my-1 transition-colors" href="#">
+<span class="material-symbols-outlined icon-fill-1">history_edu</span>
+<span class="font-body-md text-body-md font-bold">Innovation Ledger</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-primary/70 hover:text-on-primary mx-2 my-1 hover:bg-primary-fixed-variant/20 rounded-lg transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:icon-fill-1">handshake</span>
+<span class="font-body-md text-body-md">Collaboration Records</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-primary/70 hover:text-on-primary mx-2 my-1 hover:bg-primary-fixed-variant/20 rounded-lg transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:icon-fill-1">account_tree</span>
+<span class="font-body-md text-body-md">Institutional Assets</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-primary/70 hover:text-on-primary mx-2 my-1 hover:bg-primary-fixed-variant/20 rounded-lg transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:icon-fill-1">fact_check</span>
+<span class="font-body-md text-body-md">Audit Logs</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-primary/70 hover:text-on-primary mx-2 my-1 hover:bg-primary-fixed-variant/20 rounded-lg transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:icon-fill-1">settings</span>
+<span class="font-body-md text-body-md">Settings</span>
+</a>
+</div>
+<div class="px-4 mt-auto pt-6 border-t border-on-primary/20">
+<a class="flex items-center gap-3 px-4 py-2 text-on-primary/70 hover:text-on-primary hover:bg-primary-fixed-variant/20 rounded-lg transition-colors group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:icon-fill-1">description</span>
+<span class="font-body-sm text-body-sm">Documentation</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-on-primary/70 hover:text-on-primary hover:bg-primary-fixed-variant/20 rounded-lg transition-colors group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:icon-fill-1">help_center</span>
+<span class="font-body-sm text-body-sm">Support</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-64 w-full max-w-[1280px] mx-auto min-h-screen pb-24">
+<!-- TopAppBar (Letterhead Style) -->
+<header class="bg-background dark:bg-background docked full-width top-0 border-b border-hairline flat no shadows sticky z-30">
+<div class="flex justify-between items-center w-full px-margin py-4 max-w-[1280px] mx-auto">
+<div class="flex items-center gap-4">
+<!-- Mobile menu button (hidden on md) -->
+<button class="md:hidden text-primary hover:bg-surface-container-high transition-colors p-2 rounded">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div>
+<h2 class="font-headline-sm text-headline-sm font-bold text-primary dark:text-primary-fixed tracking-tight m-0">SOCIETAL INNOVATION PORTAL</h2>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="text-on-surface-variant font-medium hover:bg-surface-container-high transition-colors p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">search</span>
+</button>
+<button class="text-on-surface-variant font-medium hover:bg-surface-container-high transition-colors p-2 rounded-full flex items-center justify-center relative">
+<span class="material-symbols-outlined text-[24px]">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-secondary rounded-full border border-background"></span>
+</button>
+<button class="text-on-surface-variant font-medium hover:bg-surface-container-high transition-colors p-2 rounded-full flex items-center justify-center ml-2">
+<span class="material-symbols-outlined text-[24px] icon-fill-1">account_circle</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<div class="px-4 md:px-margin py-12">
+<!-- Project Header -->
+<div class="mb-12">
+<div class="flex items-center gap-3 mb-4">
+<span class="font-label-mono text-label-mono text-on-surface-variant tracking-widest uppercase">Registry ID: PRJ-2026-0042</span>
+<span class="inline-flex items-center px-2 py-0.5 border border-[#095133] bg-[#095133]/5 text-on-tertiary-fixed-variant font-label-mono text-[11px] uppercase tracking-wider">Approved</span>
+</div>
+<h1 class="font-display-lg text-display-lg text-primary mb-4 max-w-3xl">Advanced Composite Materials for Sustainable Urban Infrastructure</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl">A longitudinal study and material synthesis project aimed at developing low-carbon footprint structural components for public works. Authorized by the Department of Civic Engineering.</p>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16">
+<!-- Left Column (Milestones & Deliverables) -->
+<div class="lg:col-span-8 space-y-12">
+<!-- Milestones Ledger -->
+<section>
+<h3 class="font-headline-md text-headline-md text-primary mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-[28px] opacity-70">task_alt</span>
+                            Milestone Checklist
+                        </h3>
+<div class="bg-surface-container-lowest border border-hairline relative">
+<!-- Background ruled lines effect -->
+<div class="absolute inset-0 pointer-events-none" style="background-image: repeating-linear-gradient(transparent, transparent 47px, #C9C3B4 48px); background-position: 0 48px;"></div>
+<!-- Ledger Items -->
+<div class="relative z-10 flex items-center min-h-[48px] px-6 border-b border-hairline hover:bg-surface-container-low transition-colors">
+<div class="w-16 font-label-mono text-label-mono text-on-surface-variant">M-01</div>
+<div class="flex-1 font-body-md text-body-md">Initial Material Synthesis Trial</div>
+<div class="w-24 text-right">
+<span class="inline-flex items-center px-2 py-0.5 border border-[#095133] bg-[#095133]/5 text-on-tertiary-fixed-variant font-label-mono text-[11px] uppercase tracking-wider">Complete</span>
+</div>
+</div>
+<div class="relative z-10 flex items-center min-h-[48px] px-6 border-b border-hairline hover:bg-surface-container-low transition-colors">
+<div class="w-16 font-label-mono text-label-mono text-on-surface-variant">M-02</div>
+<div class="flex-1 font-body-md text-body-md">Tensile Strength Baseline Testing</div>
+<div class="w-24 text-right">
+<span class="inline-flex items-center px-2 py-0.5 border border-[#095133] bg-[#095133]/5 text-on-tertiary-fixed-variant font-label-mono text-[11px] uppercase tracking-wider">Complete</span>
+</div>
+</div>
+<div class="relative z-10 flex items-center min-h-[48px] px-6 border-b border-hairline hover:bg-surface-container-low transition-colors bg-surface-container-high/30">
+<div class="w-16 font-label-mono text-label-mono text-on-surface-variant">M-03</div>
+<div class="flex-1 font-body-md text-body-md font-medium">Environmental Degradation Chamber Study</div>
+<div class="w-24 text-right">
+<span class="inline-flex items-center px-2 py-0.5 border border-[#05152e] bg-[#05152e]/5 text-primary font-label-mono text-[11px] uppercase tracking-wider">Active</span>
+</div>
+</div>
+<div class="relative z-10 flex items-center min-h-[48px] px-6 hover:bg-surface-container-low transition-colors">
+<div class="w-16 font-label-mono text-label-mono text-on-surface-variant">M-04</div>
+<div class="flex-1 font-body-md text-body-md text-on-surface-variant">Cost-Benefit Analysis Report Generation</div>
+<div class="w-24 text-right">
+<span class="inline-flex items-center px-2 py-0.5 border border-[#75777e] bg-[#75777e]/5 text-outline font-label-mono text-[11px] uppercase tracking-wider">Pending</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Deliverables List -->
+<section>
+<h3 class="font-headline-md text-headline-md text-primary mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-[28px] opacity-70">folder_open</span>
+                            Deliverables &amp; Testing Notes
+                        </h3>
+<div class="space-y-0 border-t border-hairline">
+<div class="py-6 border-b border-hairline grid grid-cols-1 md:grid-cols-4 gap-4 hover:bg-surface-container-low/50 transition-colors px-2">
+<div class="col-span-1">
+<div class="font-label-mono text-label-mono text-primary mb-1">DOC-A1</div>
+<div class="text-sm text-on-surface-variant">Oct 12, 2024</div>
+</div>
+<div class="col-span-3">
+<h4 class="font-body-lg text-body-lg font-medium mb-2">Phase I Technical Specification</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mb-3">Comprehensive outline of required polymer ratios and curing temperatures. Noted slight variance in humidity tolerance during initial batch.</p>
+<div class="flex gap-2">
+<button class="text-xs font-label-mono text-primary hover:underline flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">download</span> View PDF
+                                        </button>
+</div>
+</div>
+</div>
+<div class="py-6 border-b border-hairline grid grid-cols-1 md:grid-cols-4 gap-4 hover:bg-surface-container-low/50 transition-colors px-2">
+<div class="col-span-1">
+<div class="font-label-mono text-label-mono text-primary mb-1">DAT-B4</div>
+<div class="text-sm text-on-surface-variant">Nov 05, 2024</div>
+</div>
+<div class="col-span-3">
+<h4 class="font-body-lg text-body-lg font-medium mb-2">Raw Spectrometry Data Set</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mb-3">Infrared spectroscopy results across 50 sample variants. Awaiting secondary validation from independent lab.</p>
+<div class="flex gap-2">
+<span class="inline-flex items-center px-2 py-0.5 border border-[#a33c2f] bg-[#a33c2f]/5 text-secondary font-label-mono text-[11px] uppercase tracking-wider">Under Review</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column (Meta & Actions) -->
+<div class="lg:col-span-4 space-y-8">
+<!-- Metadata Panel -->
+<div class="bg-surface border border-hairline p-6">
+<h4 class="font-headline-sm text-headline-sm text-primary mb-4 pb-2 border-b border-hairline">Project Metadata</h4>
+<dl class="space-y-4">
+<div>
+<dt class="font-label-mono text-label-mono text-on-surface-variant mb-1">Principal Investigator</dt>
+<dd class="font-body-md text-body-md">Dr. Aris Thorne</dd>
+</div>
+<div>
+<dt class="font-label-mono text-label-mono text-on-surface-variant mb-1">Institutional Department</dt>
+<dd class="font-body-md text-body-md">Civic Engineering &amp; Materials Science</dd>
+</div>
+<div>
+<dt class="font-label-mono text-label-mono text-on-surface-variant mb-1">Allocation Budget</dt>
+<dd class="font-stat-lg text-stat-lg text-primary">$450,000.00</dd>
+</div>
+<div>
+<dt class="font-label-mono text-label-mono text-on-surface-variant mb-1">Expected Completion</dt>
+<dd class="font-body-md text-body-md">Q3 2026</dd>
+</div>
+</dl>
+</div>
+<!-- Action Panel -->
+<div class="border border-hairline p-6 bg-surface-container-low">
+<h4 class="font-headline-sm text-headline-sm text-primary mb-4">Official Actions</h4>
+<div class="space-y-3">
+<button class="w-full bg-primary text-white font-body-md text-body-md font-medium py-3 px-4 rounded hover:bg-primary/90 transition-colors flex justify-center items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">edit_document</span>
+                                Update Registry Entry
+                            </button>
+<button class="w-full border-[1.5px] border-primary text-primary font-body-md text-body-md font-medium py-3 px-4 rounded hover:bg-surface-container-high transition-colors flex justify-center items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">print</span>
+                                Generate Official Dossier
+                            </button>
+<button class="w-full border-[1.5px] border-primary text-primary font-body-md text-body-md font-medium py-3 px-4 rounded hover:bg-surface-container-high transition-colors flex justify-center items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">gavel</span>
+                                Request Audit Review
+                            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- IP / Patent Log Table (Full Width Ledger) -->
+<section class="mb-12">
+<div class="flex justify-between items-end mb-6">
+<h3 class="font-headline-md text-headline-md text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-[28px] opacity-70">copyright</span>
+                        IP / Patent Log
+                    </h3>
+<button class="text-sm font-label-mono text-primary flex items-center gap-1 hover:underline">
+                        View Full Archive <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+<div class="overflow-x-auto border border-hairline bg-surface-container-lowest">
+<table class="w-full text-left border-collapse min-w-[800px]">
+<thead>
+<tr class="bg-[#C9C3B4]/20 border-b border-hairline h-[48px]">
+<th class="px-6 font-label-mono text-label-mono text-primary w-16">IDX</th>
+<th class="px-6 font-label-mono text-label-mono text-primary">Filing Reference</th>
+<th class="px-6 font-label-mono text-label-mono text-primary">Title / Subject</th>
+<th class="px-6 font-label-mono text-label-mono text-primary">Date Filed</th>
+<th class="px-6 font-label-mono text-label-mono text-primary text-right">Status</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md">
+<tr class="border-b border-hairline h-[48px] hover:bg-surface-container-low transition-colors">
+<td class="px-6 font-label-mono text-on-surface-variant">01</td>
+<td class="px-6 font-label-mono">USPTO-26-A19</td>
+<td class="px-6 font-medium">Method for Rapid Curing of Urban Resins</td>
+<td class="px-6 text-on-surface-variant">2025-02-14</td>
+<td class="px-6 text-right">
+<span class="inline-flex items-center px-2 py-0.5 border border-[#ba1a1a] bg-[#ba1a1a]/5 text-error font-label-mono text-[11px] uppercase tracking-wider">Office Action</span>
+</td>
+</tr>
+<tr class="border-b border-hairline h-[48px] hover:bg-surface-container-low transition-colors">
+<td class="px-6 font-label-mono text-on-surface-variant">02</td>
+<td class="px-6 font-label-mono">WIPO-25-X44</td>
+<td class="px-6 font-medium">Composite Matrix Formulation B-Alpha</td>
+<td class="px-6 text-on-surface-variant">2024-11-02</td>
+<td class="px-6 text-right">
+<span class="inline-flex items-center px-2 py-0.5 border border-[#75777e] bg-[#75777e]/5 text-outline font-label-mono text-[11px] uppercase tracking-wider">Examining</span>
+</td>
+</tr>
+<tr class="h-[48px] hover:bg-surface-container-low transition-colors">
+<td class="px-6 font-label-mono text-on-surface-variant">03</td>
+<td class="px-6 font-label-mono">INT-DISC-009</td>
+<td class="px-6 font-medium">Internal Invention Disclosure: Tensile Modifier</td>
+<td class="px-6 text-on-surface-variant">2024-09-18</td>
+<td class="px-6 text-right">
+<span class="inline-flex items-center px-2 py-0.5 border border-[#095133] bg-[#095133]/5 text-on-tertiary-fixed-variant font-label-mono text-[11px] uppercase tracking-wider">Granted</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+</main>
+</body></html>

@@ -1,0 +1,351 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   SOCIOSYNC — BIOPHILIC THEME DESIGN SYSTEM
+   CivicSetu-inspired earthy greens, warm creams & amber accents
+   ========================================================================== */
+
+@layer base {
+  :root {
+    /* ── Primary Greens ── */
+    --ss-green-darkest:  #2D4A2D;  /* navbar bg, primary dark */
+    --ss-green-dark:     #3A5C35;  /* card borders, secondary elements */
+    --ss-green-mid:      #4A6741;  /* hover states, active elements */
+    --ss-green-deep:     #1A3320;  /* deep shadow green */
+
+    /* ── Accent Amber/Gold ── */
+    --ss-amber-cta:      #D4A017;  /* primary CTA button */
+    --ss-amber-logo:     #C8960C;  /* logo badge background */
+    --ss-amber-review:   #E8A020;  /* Under Review badge text */
+
+    /* ── Backgrounds ── */
+    --ss-bg-page:        #F5F3EF;  /* page background */
+    --ss-bg-card:        #EDE9E3;  /* card backgrounds */
+    --ss-bg-surface:     #FAFAF8;  /* inner card surface */
+    --ss-bg-pill:        #E8E4DC;  /* inactive filter pills */
+
+    /* ── Text ── */
+    --ss-text-heading:   #1A2614;  /* primary headings */
+    --ss-text-body:      #2C3B28;  /* body text */
+    --ss-text-muted:     #6B7B5E;  /* labels & subtitles */
+    --ss-text-nav:       #E8F0E4;  /* navbar link text */
+
+    /* ── Status Badges ── */
+    --ss-status-published: #4A7C59;
+    --ss-status-review:    #D4860A;
+    --ss-status-piloting:  #5B8FA8;
+
+    /* ── Hairlines ── */
+    --ss-border:         rgba(45, 74, 45, 0.18);
+    --ss-border-card:    rgba(58, 92, 53, 0.22);
+  }
+
+  body {
+    background-color: #F5F3EF;
+    color: #2C3B28;
+    font-family: 'Plus Jakarta Sans', 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Hanken Grotesk', 'Plus Jakarta Sans', sans-serif;
+    color: #1A2614;
+    letter-spacing: -0.02em;
+  }
+
+  .font-mono-data {
+    font-family: 'IBM Plex Mono', monospace;
+  }
+}
+
+/* ==========================================================================
+   MATERIAL ICONS
+   ========================================================================== */
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 22px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  vertical-align: middle;
+}
+.material-symbols-outlined[data-weight="fill"],
+.material-symbols-outlined.fill {
+  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+/* ==========================================================================
+   SOCIOSYNC BRAND GRADIENTS & SIGNATURE UTILITIES
+   ========================================================================== */
+
+/* Gradient text — green-to-amber brand */
+.finanex-gradient-text {
+  background-image: linear-gradient(90deg, #4A6741 0%, #D4A017 55%, #C8960C 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.finanex-gradient-bg {
+  background-image: linear-gradient(135deg, #2D4A2D 0%, #4A6741 60%, #D4A017 100%);
+}
+
+.finanex-gradient-border {
+  position: relative;
+  background: #F5F3EF;
+  border-radius: 1rem;
+}
+.finanex-gradient-border::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(90deg, rgba(45,74,45,0.45), rgba(212,160,23,0.45), rgba(74,103,65,0.35));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   CARD SYSTEM — Biophilic warm-surface glass
+   ========================================================================== */
+
+/* Light surface card (main theme) */
+.finanex-glass {
+  background: rgba(250, 250, 248, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(58, 92, 53, 0.18);
+}
+
+.finanex-glass-card {
+  background: rgba(237, 233, 227, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(58, 92, 53, 0.2);
+  border-radius: 1.25rem;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.finanex-glass-card:hover {
+  border-color: rgba(74, 103, 65, 0.5);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 35px -10px rgba(45, 74, 45, 0.22), 0 0 20px -5px rgba(212, 160, 23, 0.12);
+}
+
+/* Navbar (dark green) panel */
+.ss-navbar-glass {
+  background: rgba(45, 74, 45, 0.97);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-right: 1px solid rgba(74, 103, 65, 0.4);
+}
+
+/* Header bar */
+.ss-header-glass {
+  background: rgba(45, 74, 45, 0.95);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(74, 103, 65, 0.35);
+}
+
+/* ==========================================================================
+   BUTTON SYSTEM
+   ========================================================================== */
+
+/* Primary CTA — Amber */
+.finanex-button-primary {
+  background-color: #D4A017;
+  color: #1A2614;
+  font-weight: 700;
+  border-radius: 9999px;
+  padding: 0.65rem 1.5rem;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 20px -4px rgba(212, 160, 23, 0.45);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+.finanex-button-primary:hover {
+  background-color: #C8960C;
+  transform: translateY(-1px) scale(1.02);
+  box-shadow: 0 8px 28px -4px rgba(212, 160, 23, 0.55);
+}
+
+/* Secondary — Green ghost */
+.finanex-button-secondary {
+  background: rgba(45, 74, 45, 0.06);
+  border: 1px solid rgba(58, 92, 53, 0.28);
+  color: #2C3B28;
+  font-weight: 500;
+  border-radius: 9999px;
+  padding: 0.65rem 1.25rem;
+  transition: all 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+.finanex-button-secondary:hover {
+  background: rgba(45, 74, 45, 0.12);
+  border-color: rgba(74, 103, 65, 0.5);
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   STATUS BADGES
+   ========================================================================== */
+
+.ss-badge-published {
+  background-color: rgba(74, 124, 89, 0.15);
+  color: #4A7C59;
+  border: 1px solid rgba(74, 124, 89, 0.3);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+.ss-badge-review {
+  background-color: rgba(212, 134, 10, 0.12);
+  color: #D4860A;
+  border: 1px solid rgba(212, 134, 10, 0.28);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+.ss-badge-piloting {
+  background-color: rgba(91, 143, 168, 0.12);
+  color: #5B8FA8;
+  border: 1px solid rgba(91, 143, 168, 0.28);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+.ss-badge-active {
+  background-color: rgba(74, 103, 65, 0.15);
+  color: #4A6741;
+  border: 1px solid rgba(74, 103, 65, 0.3);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+/* ==========================================================================
+   FILTER PILLS
+   ========================================================================== */
+
+.ss-pill {
+  background: #E8E4DC;
+  color: #6B7B5E;
+  border: 1px solid rgba(58, 92, 53, 0.18);
+  border-radius: 9999px;
+  padding: 0.35rem 1rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+.ss-pill:hover {
+  background: #DDD8CE;
+  border-color: rgba(74, 103, 65, 0.4);
+  color: #2C3B28;
+}
+.ss-pill-active {
+  background: #2D4A2D;
+  color: #E8F0E4;
+  border-color: #2D4A2D;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   HAIRLINES & DIVIDERS
+   ========================================================================== */
+.hairline-b { border-bottom: 1px solid rgba(58, 92, 53, 0.16); }
+.hairline-t { border-top: 1px solid rgba(58, 92, 53, 0.16); }
+.hairline-r { border-right: 1px solid rgba(58, 92, 53, 0.16); }
+.hairline-l { border-left: 1px solid rgba(58, 92, 53, 0.16); }
+.hairline-border { border: 1px solid rgba(58, 92, 53, 0.16); }
+.hairline-divider { border-color: rgba(58, 92, 53, 0.16); }
+
+/* ==========================================================================
+   CARD UTILITY — use .ss-card for all dashboard content cards
+   ========================================================================== */
+.ss-card {
+  background: #FAFAF8;
+  border: 1px solid rgba(58, 92, 53, 0.15);
+  box-shadow: 0 2px 12px rgba(45, 74, 45, 0.07);
+  transition: box-shadow 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+.ss-card:hover {
+  box-shadow: 0 8px 28px rgba(45, 74, 45, 0.12);
+  border-color: rgba(74, 103, 65, 0.3);
+}
+
+/* Ledger density */
+.ledger-row { min-height: 52px; }
+
+/* ==========================================================================
+   AMBIENT GLOW MESH — earthy forest tones
+   ========================================================================== */
+.finanex-glow-mesh {
+  background-image:
+    radial-gradient(at 0% 0%, rgba(74, 103, 65, 0.1) 0px, transparent 55%),
+    radial-gradient(at 100% 0%, rgba(212, 160, 23, 0.08) 0px, transparent 55%),
+    radial-gradient(at 50% 100%, rgba(45, 74, 45, 0.06) 0px, transparent 55%);
+}
+
+/* ==========================================================================
+   ANIMATIONS
+   ========================================================================== */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(212, 160, 23, 0); }
+  50%       { box-shadow: 0 0 18px 6px rgba(212, 160, 23, 0.18); }
+}
+@keyframes greenPulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.55; }
+}
+
+.animate-fade-in   { animation: fadeIn 0.5s ease both; }
+.animate-slide-up  { animation: slideUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.animate-pulse-glow { animation: pulseGlow 2.8s ease-in-out infinite; }
+.animate-pulse     { animation: greenPulse 2s ease-in-out infinite; }
+
+/* ==========================================================================
+   SCROLLBARS — earthy tones
+   ========================================================================== */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #EDE9E3; }
+::-webkit-scrollbar-thumb { background: #B5B09C; border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: #8A8472; }

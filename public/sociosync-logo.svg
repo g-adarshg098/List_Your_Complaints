@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 700" fill="none">
+  <defs>
+    <linearGradient id="socioGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff8262" />
+      <stop offset="50%" stop-color="#cf55fe" />
+      <stop offset="100%" stop-color="#43aeff" />
+    </linearGradient>
+  </defs>
+
+  <!-- SocioSync Monogram Mark (Transparent Format) -->
+  <g transform="translate(140, 40)">
+    <!-- Top Block with S Cutout -->
+    <path
+      d="M 30 15 L 290 15 L 290 140 C 290 140 250 65 160 65 C 90 65 85 130 140 185 L 230 260 L 30 90 Z"
+      fill="url(#socioGrad)"
+    />
+
+    <!-- Bottom Block with S Cutout -->
+    <path
+      d="M 290 485 L 30 485 L 30 360 C 30 360 70 435 160 435 C 230 435 235 370 180 315 L 90 240 L 290 410 Z"
+      fill="url(#socioGrad)"
+    />
+  </g>
+
+  <!-- Typography: SocioSync -->
+  <text
+    x="300"
+    y="600"
+    text-anchor="middle"
+    font-family="'Hanken Grotesk', 'Plus Jakarta Sans', system-ui, sans-serif"
+    font-size="64"
+    font-weight="900"
+    fill="#FFFFFF"
+    letter-spacing="-1"
+  >
+    Socio<tspan fill="url(#socioGrad)">Sync</tspan>
+  </text>
+
+  <!-- Subtitle: CIVIC INNOVATION PLATFORM -->
+  <text
+    x="300"
+    y="645"
+    text-anchor="middle"
+    font-family="'IBM Plex Mono', monospace, sans-serif"
+    font-size="18"
+    font-weight="700"
+    fill="#94A3B8"
+    letter-spacing="8"
+  >
+    CIVIC INNOVATION PLATFORM
+  </text>
+</svg>

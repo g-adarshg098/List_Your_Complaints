@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Login - SIH2026</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&amp;family=Newsreader:wght@500;600&amp;family=Public+Sans:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-container": "#5e9e79",
+                        "on-secondary-fixed": "#410000",
+                        "on-surface": "#1c1c16",
+                        "outline": "#75777e",
+                        "on-secondary": "#ffffff",
+                        "tertiary": "#001a0d",
+                        "outline-variant": "#c5c6ce",
+                        "surface-container": "#f1eee4",
+                        "surface-tint": "#505f7b",
+                        "surface-bright": "#fcf9ef",
+                        "surface-dim": "#dddad0",
+                        "error": "#ba1a1a",
+                        "on-primary-container": "#8391b1",
+                        "surface-container-high": "#ebe8de",
+                        "primary": "#05152e",
+                        "on-tertiary-fixed-variant": "#095133",
+                        "on-background": "#1c1c16",
+                        "inverse-on-surface": "#f4f1e7",
+                        "on-tertiary-fixed": "#002111",
+                        "on-tertiary": "#ffffff",
+                        "background": "#fcf9ef",
+                        "on-secondary-container": "#741910",
+                        "on-primary-fixed-variant": "#384762",
+                        "surface-variant": "#e5e2d9",
+                        "tertiary-fixed-dim": "#93d5ad",
+                        "surface-container-highest": "#e5e2d9",
+                        "surface-container-low": "#f7f3e9",
+                        "surface": "#fcf9ef",
+                        "primary-fixed": "#d7e3ff",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed-dim": "#ffb4a8",
+                        "tertiary-fixed": "#aef1c8",
+                        "on-secondary-fixed-variant": "#83251a",
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#ff816e",
+                        "on-surface-variant": "#44474d",
+                        "tertiary-container": "#00311c",
+                        "primary-fixed-dim": "#b8c7e8",
+                        "on-primary-fixed": "#0b1b35",
+                        "on-error": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed": "#ffdad4",
+                        "inverse-primary": "#b8c7e8",
+                        "primary-container": "#1b2a44",
+                        "inverse-surface": "#31312a",
+                        "secondary": "#a33c2f"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "unit": "4px",
+                        "ledger-row": "48px",
+                        "margin": "32px"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["Newsreader"],
+                        "body-lg": ["Public Sans"],
+                        "body-sm": ["Public Sans"],
+                        "body-md": ["Public Sans"],
+                        "display-lg": ["Newsreader"],
+                        "stat-lg": ["IBM Plex Mono"],
+                        "label-mono": ["IBM Plex Mono"],
+                        "headline-md": ["Newsreader"]
+                    },
+                    "fontSize": {
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+                        "stat-lg": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "label-mono": ["13px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-md": ["28px", { "lineHeight": "36px", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background h-full flex flex-col items-center justify-center font-body-md antialiased">
+<!-- Global Header (Letterhead) -->
+<header class="absolute top-0 w-full max-w-[1280px] px-margin py-4 border-b border-[#C9C3B4] flex items-center justify-center md:justify-start bg-background z-10">
+<div class="flex items-center gap-4">
+<span aria-hidden="true" class="material-symbols-outlined text-primary text-3xl" data-icon="account_balance">account_balance</span>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-primary tracking-tight">SIH2026</span>
+<span class="font-label-mono text-label-mono text-on-surface-variant uppercase tracking-widest">Institutional Portal</span>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="w-full max-w-[1280px] px-margin py-24 flex-grow flex items-center justify-center relative">
+<!-- Abstract Registry Paper Background Texture (subtle tonal shift) -->
+<div class="absolute inset-0 pointer-events-none flex justify-center items-center opacity-30">
+<div class="w-full max-w-4xl h-full border-x border-[#C9C3B4] flex flex-col justify-between py-12">
+<hr class="border-t border-[#C9C3B4] w-full"/>
+<hr class="border-t border-[#C9C3B4] w-full"/>
+<hr class="border-t border-[#C9C3B4] w-full"/>
+<hr class="border-t border-[#C9C3B4] w-full"/>
+</div>
+</div>
+<!-- Registry Login Card -->
+<div class="relative bg-surface border border-outline-variant w-full max-w-md p-8 shadow-none z-10">
+<div class="mb-8 text-center border-b border-[#C9C3B4] pb-6">
+<h1 class="font-display-lg text-display-lg text-primary mb-2">Authentication</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Access requires verified institutional credentials.</p>
+</div>
+<form class="space-y-6">
+<!-- Email Input -->
+<div class="flex flex-col gap-1">
+<label class="font-body-sm text-body-sm font-bold text-on-surface" for="email">Institutional Email</label>
+<input class="w-full bg-surface border-[1.5px] border-[#C9C3B4] rounded-lg px-4 py-3 font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-0 transition-colors" id="email" name="email" placeholder="official@registry.gov" required="" type="email"/>
+</div>
+<!-- Password Input -->
+<div class="flex flex-col gap-1">
+<label class="font-body-sm text-body-sm font-bold text-on-surface flex justify-between" for="password">
+<span>Passcode</span>
+</label>
+<input class="w-full bg-surface border-[1.5px] border-[#C9C3B4] rounded-lg px-4 py-3 font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-0 transition-colors" id="password" name="password" placeholder="••••••••" required="" type="password"/>
+</div>
+<div class="pt-4 border-t border-[#C9C3B4]">
+<button class="w-full bg-secondary hover:bg-secondary/90 text-on-secondary font-body-md text-body-md font-bold rounded-lg py-3 flex items-center justify-center gap-2 transition-colors" type="submit">
+<span>Sign In</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[1.2em]" data-icon="login">login</span>
+</button>
+</div>
+</form>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-6 px-margin text-center border-t border-[#C9C3B4] bg-background">
+<p class="font-label-mono text-label-mono text-on-surface-variant uppercase mb-1">Official Government Portal</p>
+<p class="font-label-mono text-label-mono text-outline">Registration ID: SIH-2026-AUTH-X9</p>
+</footer>
+</body></html>

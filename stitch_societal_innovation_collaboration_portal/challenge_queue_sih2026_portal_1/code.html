@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SOCIETAL INNOVATION PORTAL - Challenge Queue</title>
+<!-- Fonts & Icons -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-tertiary-container": "#5e9e79",
+                      "on-secondary-fixed": "#410000",
+                      "on-surface": "#1c1c16",
+                      "outline": "#75777e",
+                      "on-secondary": "#ffffff",
+                      "tertiary": "#001a0d",
+                      "outline-variant": "#c5c6ce",
+                      "surface-container": "#f1eee4",
+                      "surface-tint": "#505f7b",
+                      "surface-bright": "#fcf9ef",
+                      "surface-dim": "#dddad0",
+                      "error": "#ba1a1a",
+                      "on-primary-container": "#8391b1",
+                      "surface-container-high": "#ebe8de",
+                      "primary": "#05152e",
+                      "on-tertiary-fixed-variant": "#095133",
+                      "on-background": "#1c1c16",
+                      "inverse-on-surface": "#f4f1e7",
+                      "on-tertiary-fixed": "#002111",
+                      "on-tertiary": "#ffffff",
+                      "background": "#fcf9ef",
+                      "on-secondary-container": "#741910",
+                      "on-primary-fixed-variant": "#384762",
+                      "surface-variant": "#e5e2d9",
+                      "tertiary-fixed-dim": "#93d5ad",
+                      "surface-container-highest": "#e5e2d9",
+                      "surface-container-low": "#f7f3e9",
+                      "surface": "#fcf9ef",
+                      "primary-fixed": "#d7e3ff",
+                      "on-error-container": "#93000a",
+                      "secondary-fixed-dim": "#ffb4a8",
+                      "tertiary-fixed": "#aef1c8",
+                      "on-secondary-fixed-variant": "#83251a",
+                      "on-primary": "#ffffff",
+                      "secondary-container": "#ff816e",
+                      "on-surface-variant": "#44474d",
+                      "tertiary-container": "#00311c",
+                      "primary-fixed-dim": "#b8c7e8",
+                      "on-primary-fixed": "#0b1b35",
+                      "on-error": "#ffffff",
+                      "surface-container-lowest": "#ffffff",
+                      "error-container": "#ffdad6",
+                      "secondary-fixed": "#ffdad4",
+                      "inverse-primary": "#b8c7e8",
+                      "primary-container": "#1b2a44",
+                      "inverse-surface": "#31312a",
+                      "secondary": "#a33c2f"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "gutter": "24px",
+                      "unit": "4px",
+                      "ledger-row": "48px",
+                      "margin": "32px"
+              },
+              "fontFamily": {
+                      "headline-sm": [
+                              "Newsreader"
+                      ],
+                      "body-lg": [
+                              "Public Sans"
+                      ],
+                      "body-sm": [
+                              "Public Sans"
+                      ],
+                      "body-md": [
+                              "Public Sans"
+                      ],
+                      "display-lg": [
+                              "Newsreader"
+                      ],
+                      "stat-lg": [
+                              "IBM Plex Mono"
+                      ],
+                      "label-mono": [
+                              "IBM Plex Mono"
+                      ],
+                      "headline-md": [
+                              "Newsreader"
+                      ]
+              },
+              "fontSize": {
+                      "headline-sm": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display-lg": [
+                              "40px",
+                              {
+                                      "lineHeight": "48px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "stat-lg": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-mono": [
+                              "13px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-md": [
+                              "28px",
+                              {
+                                      "lineHeight": "36px",
+                                      "fontWeight": "500"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+          /* Institutional Formalism Specific Styles */
+          .hairline-divider {
+              border-bottom: 1px solid #C9C3B4;
+          }
+          .hairline-divider-r {
+              border-right: 1px solid #C9C3B4;
+          }
+          .ledger-row {
+              height: 48px;
+          }
+      </style>
+</head>
+<body class="bg-background text-on-surface font-body-md antialiased min-h-screen flex selection:bg-surface-dim">
+<!-- SideNavBar (Registry Home active conceptually, but it's a specific sub-queue, let's keep Registry Home active as the main bucket) -->
+<nav class="hidden md:flex flex-col h-screen fixed left-0 top-0 py-6 bg-primary text-on-primary w-64 border-r border-outline-variant z-20">
+<div class="px-6 mb-8">
+<!-- Emblem Placeholder / Header -->
+<div class="w-12 h-12 rounded-full border border-on-primary/30 flex items-center justify-center mb-4 mx-auto md:mx-0">
+<span class="material-symbols-outlined text-2xl" data-icon="account_balance">account_balance</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-primary font-bold tracking-tight">SIH2026</h2>
+<p class="font-label-mono text-label-mono text-on-primary/70 uppercase">Institutional Portal</p>
+</div>
+<div class="flex-grow flex flex-col gap-1 px-4">
+<a class="bg-primary-container text-on-primary-container rounded-lg mx-2 my-1 px-4 py-3 flex items-center gap-3 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance">account_balance</span>
+<span class="font-body-md text-body-md">Registry Home</span>
+</a>
+<a class="text-on-primary/70 hover:text-on-primary hover:bg-primary-fixed-variant/20 rounded-lg mx-2 my-1 px-4 py-3 flex items-center gap-3 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="history_edu">history_edu</span>
+<span class="font-body-md text-body-md">Innovation Ledger</span>
+</a>
+<a class="text-on-primary/70 hover:text-on-primary hover:bg-primary-fixed-variant/20 rounded-lg mx-2 my-1 px-4 py-3 flex items-center gap-3 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="handshake">handshake</span>
+<span class="font-body-md text-body-md">Collaboration Records</span>
+</a>
+<a class="text-on-primary/70 hover:text-on-primary hover:bg-primary-fixed-variant/20 rounded-lg mx-2 my-1 px-4 py-3 flex items-center gap-3 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="account_tree">account_tree</span>
+<span class="font-body-md text-body-md">Institutional Assets</span>
+</a>
+<a class="text-on-primary/70 hover:text-on-primary hover:bg-primary-fixed-variant/20 rounded-lg mx-2 my-1 px-4 py-3 flex items-center gap-3 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="fact_check">fact_check</span>
+<span class="font-body-md text-body-md">Audit Logs</span>
+</a>
+<a class="text-on-primary/70 hover:text-on-primary hover:bg-primary-fixed-variant/20 rounded-lg mx-2 my-1 px-4 py-3 flex items-center gap-3 transition-all duration-200 ease-in-out mt-auto" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-body-md text-body-md">Settings</span>
+</a>
+</div>
+<div class="px-6 mt-4 pt-4 border-t border-on-primary/20">
+<button class="w-full bg-on-primary text-primary font-label-mono text-label-mono uppercase tracking-widest py-3 px-4 rounded hover:bg-surface-container transition-colors border border-transparent">
+                New Entry
+            </button>
+</div>
+<div class="flex flex-col gap-1 px-4 mt-4">
+<a class="text-on-primary/50 hover:text-on-primary/80 mx-2 my-1 px-4 py-2 flex items-center gap-3 transition-colors text-sm" href="#">
+<span class="material-symbols-outlined text-[18px]" data-icon="description">description</span>
+<span class="font-label-mono text-label-mono">Documentation</span>
+</a>
+<a class="text-on-primary/50 hover:text-on-primary/80 mx-2 my-1 px-4 py-2 flex items-center gap-3 transition-colors text-sm" href="#">
+<span class="material-symbols-outlined text-[18px]" data-icon="help_center">help_center</span>
+<span class="font-label-mono text-label-mono">Support</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-64 flex flex-col min-h-screen">
+<!-- TopAppBar (Letterhead Style) -->
+<header class="bg-background border-b border-outline-variant docked full-width top-0 z-10 sticky">
+<div class="flex justify-between items-center w-full px-margin py-4 max-w-[1280px] mx-auto">
+<div class="flex items-center gap-4">
+<!-- Mobile Menu Trigger (hidden on md) -->
+<button class="md:hidden p-2 text-on-surface hover:bg-surface-container rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<h1 class="font-headline-sm text-headline-sm font-bold text-primary tracking-tight">SOCIETAL INNOVATION PORTAL</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 text-primary hover:bg-surface-container-high transition-colors rounded-full">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-primary hover:bg-surface-container-high transition-colors rounded-full">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</div>
+<!-- The Hairline Rule from Style Guidance -->
+<div class="w-full h-[1px] bg-[#C9C3B4]"></div>
+</header>
+<!-- Canvas -->
+<div class="flex-1 p-margin w-full max-w-[1280px] mx-auto">
+<!-- Page Header -->
+<div class="mb-8">
+<p class="font-label-mono text-label-mono text-outline mb-2 uppercase tracking-widest">Admin Actions / Review</p>
+<h2 class="font-display-lg text-display-lg text-primary mb-4">Challenge Queue</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+                    Review and route incoming AI-driven societal challenge submissions. Items flagged for duplication or high priority require immediate institutional attention.
+                </p>
+</div>
+<!-- Ledger Table Container -->
+<div class="bg-surface border border-outline-variant rounded-none overflow-hidden">
+<!-- Table Header (The Ledger) -->
+<div class="grid grid-cols-12 bg-[#C9C3B4] bg-opacity-20 hairline-divider px-4 py-3">
+<div class="col-span-1 font-label-mono text-label-mono font-bold text-primary">IDX</div>
+<div class="col-span-4 font-label-mono text-label-mono font-bold text-primary">AI CATEGORY &amp; SUBJECT</div>
+<div class="col-span-2 font-label-mono text-label-mono font-bold text-primary">PRIORITY</div>
+<div class="col-span-2 font-label-mono text-label-mono font-bold text-primary">NOTICE</div>
+<div class="col-span-3 font-label-mono text-label-mono font-bold text-primary text-right">ROUTING ACTION</div>
+</div>
+<!-- Table Body -->
+<div class="flex flex-col">
+<!-- Row 1 -->
+<div class="grid grid-cols-12 px-4 items-center ledger-row hairline-divider hover:bg-surface-container transition-colors group">
+<div class="col-span-1 font-stat-lg text-stat-lg text-outline-variant">01</div>
+<div class="col-span-4 flex items-center gap-3">
+<span class="material-symbols-outlined text-outline-variant text-[20px]" data-icon="neurology">neurology</span>
+<span class="font-body-md text-body-md text-on-surface truncate">Predictive Healthcare Modeling (Rural)</span>
+</div>
+<div class="col-span-2">
+<!-- Priority Stamp (Seal Vermilion concept using secondary color) -->
+<span class="inline-flex items-center px-2 py-0.5 border border-secondary bg-secondary/10 text-secondary font-label-mono text-label-mono uppercase tracking-wider text-[11px]">CRITICAL</span>
+</div>
+<div class="col-span-2">
+<span class="inline-flex items-center px-2 py-0.5 border border-primary bg-primary/5 text-primary font-label-mono text-label-mono uppercase tracking-wider text-[11px]">UNIQUE</span>
+</div>
+<div class="col-span-3 flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="px-3 py-1 bg-transparent border-[1.5px] border-primary text-primary font-label-mono text-label-mono uppercase tracking-widest text-[11px] rounded-[4px] hover:bg-surface-container-high transition-colors">
+                                Route: Univ A
+                            </button>
+</div>
+</div>
+<!-- Row 2 -->
+<div class="grid grid-cols-12 px-4 items-center ledger-row hairline-divider hover:bg-surface-container transition-colors group">
+<div class="col-span-1 font-stat-lg text-stat-lg text-outline-variant">02</div>
+<div class="col-span-4 flex items-center gap-3">
+<span class="material-symbols-outlined text-outline-variant text-[20px]" data-icon="water_drop">water_drop</span>
+<span class="font-body-md text-body-md text-on-surface truncate">Desalination Optimization Algorithms</span>
+</div>
+<div class="col-span-2">
+<span class="inline-flex items-center px-2 py-0.5 border border-on-tertiary-container bg-on-tertiary-container/10 text-on-tertiary-container font-label-mono text-label-mono uppercase tracking-wider text-[11px]">STANDARD</span>
+</div>
+<div class="col-span-2">
+<!-- Duplicate Flag Notice -->
+<span class="inline-flex items-center px-2 py-0.5 border border-[#410000] bg-[#410000]/10 text-[#410000] font-label-mono text-label-mono uppercase tracking-wider text-[11px]">FLAG: DUP-782</span>
+</div>
+<div class="col-span-3 flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="px-3 py-1 bg-transparent border-[1.5px] border-primary text-primary font-label-mono text-label-mono uppercase tracking-widest text-[11px] rounded-[4px] hover:bg-surface-container-high transition-colors">
+                                Route: Univ B
+                            </button>
+</div>
+</div>
+<!-- Row 3 -->
+<div class="grid grid-cols-12 px-4 items-center ledger-row hairline-divider hover:bg-surface-container transition-colors group bg-surface-container-low">
+<div class="col-span-1 font-stat-lg text-stat-lg text-outline-variant">03</div>
+<div class="col-span-4 flex items-center gap-3">
+<span class="material-symbols-outlined text-outline-variant text-[20px]" data-icon="account_tree">account_tree</span>
+<span class="font-body-md text-body-md text-on-surface truncate text-on-surface-variant line-through opacity-70">Supply Chain Deep RL (Archived)</span>
+</div>
+<div class="col-span-2 opacity-70">
+<span class="inline-flex items-center px-2 py-0.5 border border-outline bg-outline/10 text-outline font-label-mono text-label-mono uppercase tracking-wider text-[11px]">RESOLVED</span>
+</div>
+<div class="col-span-2 opacity-70">
+<span class="inline-flex items-center px-2 py-0.5 border border-outline bg-outline/10 text-outline font-label-mono text-label-mono uppercase tracking-wider text-[11px]">MERGED</span>
+</div>
+<div class="col-span-3 flex justify-end gap-2">
+<span class="font-label-mono text-label-mono text-outline-variant">ACTION TAKEN</span>
+</div>
+</div>
+<!-- Row 4 -->
+<div class="grid grid-cols-12 px-4 items-center ledger-row hairline-divider hover:bg-surface-container transition-colors group">
+<div class="col-span-1 font-stat-lg text-stat-lg text-outline-variant">04</div>
+<div class="col-span-4 flex items-center gap-3">
+<span class="material-symbols-outlined text-outline-variant text-[20px]" data-icon="school">school</span>
+<span class="font-body-md text-body-md text-on-surface truncate">Generative Tutors for Primary Ed</span>
+</div>
+<div class="col-span-2">
+<span class="inline-flex items-center px-2 py-0.5 border border-[#095133] bg-[#095133]/10 text-[#095133] font-label-mono text-label-mono uppercase tracking-wider text-[11px]">ELEVATED</span>
+</div>
+<div class="col-span-2">
+<span class="inline-flex items-center px-2 py-0.5 border border-primary bg-primary/5 text-primary font-label-mono text-label-mono uppercase tracking-wider text-[11px]">UNIQUE</span>
+</div>
+<div class="col-span-3 flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="px-3 py-1 bg-transparent border-[1.5px] border-primary text-primary font-label-mono text-label-mono uppercase tracking-widest text-[11px] rounded-[4px] hover:bg-surface-container-high transition-colors">
+                                Route: Univ A
+                            </button>
+</div>
+</div>
+</div>
+<!-- Table Footer / Pagination -->
+<div class="px-4 py-4 flex justify-between items-center bg-surface-bright">
+<span class="font-label-mono text-label-mono text-on-surface-variant">Showing 01 - 04 of 124 Entries</span>
+<div class="flex gap-2">
+<button class="p-1 border border-outline-variant rounded hover:bg-surface-container transition-colors text-outline disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-[20px]" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="p-1 border border-outline-variant rounded hover:bg-surface-container transition-colors text-primary">
+<span class="material-symbols-outlined text-[20px]" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

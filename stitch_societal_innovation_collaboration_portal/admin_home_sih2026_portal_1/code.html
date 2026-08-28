@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SOCIETAL INNOVATION PORTAL - Admin Home</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-container": "#5e9e79",
+                    "on-secondary-fixed": "#410000",
+                    "on-surface": "#1c1c16",
+                    "outline": "#75777e",
+                    "on-secondary": "#ffffff",
+                    "tertiary": "#001a0d",
+                    "outline-variant": "#c5c6ce",
+                    "surface-container": "#f1eee4",
+                    "surface-tint": "#505f7b",
+                    "surface-bright": "#fcf9ef",
+                    "surface-dim": "#dddad0",
+                    "error": "#ba1a1a",
+                    "on-primary-container": "#8391b1",
+                    "surface-container-high": "#ebe8de",
+                    "primary": "#05152e",
+                    "on-tertiary-fixed-variant": "#095133",
+                    "on-background": "#1c1c16",
+                    "inverse-on-surface": "#f4f1e7",
+                    "on-tertiary-fixed": "#002111",
+                    "on-tertiary": "#ffffff",
+                    "background": "#fcf9ef",
+                    "on-secondary-container": "#741910",
+                    "on-primary-fixed-variant": "#384762",
+                    "surface-variant": "#e5e2d9",
+                    "tertiary-fixed-dim": "#93d5ad",
+                    "surface-container-highest": "#e5e2d9",
+                    "surface-container-low": "#f7f3e9",
+                    "surface": "#fcf9ef",
+                    "primary-fixed": "#d7e3ff",
+                    "on-error-container": "#93000a",
+                    "secondary-fixed-dim": "#ffb4a8",
+                    "tertiary-fixed": "#aef1c8",
+                    "on-secondary-fixed-variant": "#83251a",
+                    "on-primary": "#ffffff",
+                    "secondary-container": "#ff816e",
+                    "on-surface-variant": "#44474d",
+                    "tertiary-container": "#00311c",
+                    "primary-fixed-dim": "#b8c7e8",
+                    "on-primary-fixed": "#0b1b35",
+                    "on-error": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed": "#ffdad4",
+                    "inverse-primary": "#b8c7e8",
+                    "primary-container": "#1b2a44",
+                    "inverse-surface": "#31312a",
+                    "secondary": "#a33c2f"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "unit": "4px",
+                    "ledger-row": "48px",
+                    "margin": "32px"
+            },
+            "fontFamily": {
+                    "headline-sm": [
+                            "Newsreader"
+                    ],
+                    "body-lg": [
+                            "Public Sans"
+                    ],
+                    "body-sm": [
+                            "Public Sans"
+                    ],
+                    "body-md": [
+                            "Public Sans"
+                    ],
+                    "display-lg": [
+                            "Newsreader"
+                    ],
+                    "stat-lg": [
+                            "IBM Plex Mono"
+                    ],
+                    "label-mono": [
+                            "IBM Plex Mono"
+                    ],
+                    "headline-md": [
+                            "Newsreader"
+                    ]
+            },
+            "fontSize": {
+                    "headline-sm": [
+                            "20px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "body-lg": [
+                            "18px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "body-sm": [
+                            "14px",
+                            {
+                                    "lineHeight": "20px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "body-md": [
+                            "16px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "display-lg": [
+                            "40px",
+                            {
+                                    "lineHeight": "48px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "stat-lg": [
+                            "24px",
+                            {
+                                    "lineHeight": "32px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "label-mono": [
+                            "13px",
+                            {
+                                    "lineHeight": "16px",
+                                    "letterSpacing": "0.05em",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "headline-md": [
+                            "28px",
+                            {
+                                    "lineHeight": "36px",
+                                    "fontWeight": "500"
+                            }
+                    ]
+            }
+    },
+        },
+      }
+    </script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;500;600&amp;family=Public+Sans:wght@400;600&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined[data-weight="fill"] {
+            font-variation-settings: 'FILL' 1;
+        }
+        
+        /* Hairline Divider Rule */
+        .hairline-b { border-bottom: 1px solid #C9C3B4; }
+        .hairline-t { border-top: 1px solid #C9C3B4; }
+        .hairline-r { border-right: 1px solid #C9C3B4; }
+        .hairline-l { border-left: 1px solid #C9C3B4; }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md min-h-screen flex selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col h-screen fixed left-0 top-0 py-6 bg-primary dark:bg-primary-container text-on-primary dark:text-on-primary-container border-r border-outline-variant dark:border-outline docked left-0 h-full w-64">
+<div class="px-6 mb-8">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-3xl" data-weight="fill">shield</span>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-primary font-bold">SIH2026</span>
+<span class="font-label-mono text-label-mono text-on-primary/70">Institutional Portal</span>
+</div>
+</div>
+</div>
+<button class="mx-6 mb-8 bg-on-primary text-primary font-body-md text-body-md py-2 px-4 rounded font-bold hover:bg-surface-container-high transition-colors">
+            New Entry
+        </button>
+<nav class="flex-1 flex flex-col gap-1 overflow-y-auto">
+<a class="bg-primary-container text-on-primary-container rounded-lg mx-2 my-1 px-4 py-3 flex items-center gap-3 font-body-md text-body-md transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">account_balance</span>
+                Registry Home
+            </a>
+<a class="text-on-primary/70 hover:text-on-primary mx-2 my-1 hover:bg-primary-fixed-variant/20 rounded-lg px-4 py-3 flex items-center gap-3 font-body-md text-body-md transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">history_edu</span>
+                Innovation Ledger
+            </a>
+<a class="text-on-primary/70 hover:text-on-primary mx-2 my-1 hover:bg-primary-fixed-variant/20 rounded-lg px-4 py-3 flex items-center gap-3 font-body-md text-body-md transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">handshake</span>
+                Collaboration Records
+            </a>
+<a class="text-on-primary/70 hover:text-on-primary mx-2 my-1 hover:bg-primary-fixed-variant/20 rounded-lg px-4 py-3 flex items-center gap-3 font-body-md text-body-md transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">account_tree</span>
+                Institutional Assets
+            </a>
+<a class="text-on-primary/70 hover:text-on-primary mx-2 my-1 hover:bg-primary-fixed-variant/20 rounded-lg px-4 py-3 flex items-center gap-3 font-body-md text-body-md transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">fact_check</span>
+                Audit Logs
+            </a>
+<a class="text-on-primary/70 hover:text-on-primary mx-2 my-1 hover:bg-primary-fixed-variant/20 rounded-lg px-4 py-3 flex items-center gap-3 font-body-md text-body-md transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">settings</span>
+                Settings
+            </a>
+</nav>
+<div class="mt-auto px-2 pt-4">
+<a class="text-on-primary/70 hover:text-on-primary mx-2 my-1 hover:bg-primary-fixed-variant/20 rounded-lg px-4 py-2 flex items-center gap-3 font-label-mono text-label-mono transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined text-sm">description</span>
+                Documentation
+            </a>
+<a class="text-on-primary/70 hover:text-on-primary mx-2 my-1 hover:bg-primary-fixed-variant/20 rounded-lg px-4 py-2 flex items-center gap-3 font-label-mono text-label-mono transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined text-sm">help_center</span>
+                Support
+            </a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 md:ml-64 flex flex-col min-h-screen">
+<!-- TopAppBar (Letterhead Style) -->
+<header class="bg-background dark:bg-background border-b border-outline-variant dark:border-outline flat no shadows w-full px-margin py-4 max-w-[1280px] mx-auto sticky top-0 z-10 hairline-b">
+<div class="flex justify-between items-center w-full">
+<div class="flex items-center gap-4">
+<div class="md:hidden">
+<span class="material-symbols-outlined text-primary cursor-pointer">menu</span>
+</div>
+<h1 class="font-headline-sm text-headline-sm font-bold text-primary dark:text-primary-fixed tracking-tight">SOCIETAL INNOVATION PORTAL</h1>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed cursor-pointer hover:bg-surface-container-high transition-colors p-2 rounded-full">search</span>
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed cursor-pointer hover:bg-surface-container-high transition-colors p-2 rounded-full">notifications</span>
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed cursor-pointer hover:bg-surface-container-high transition-colors p-2 rounded-full">account_circle</span>
+</div>
+</div>
+</header>
+<!-- Main Workspace -->
+<div class="flex-1 max-w-[1280px] w-full mx-auto p-4 md:p-gutter">
+<div class="mb-8">
+<h2 class="font-display-lg text-display-lg text-primary mb-2">Registry Overview</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Official record of institutional activities and societal intake metrics.</p>
+</div>
+<!-- Stats Ledger (IBM Plex Mono) -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-0 mb-12 hairline-t hairline-l hairline-r hairline-b">
+<div class="p-6 hairline-r hairline-b md:hairline-b-0 bg-surface-container-low">
+<p class="font-label-mono text-label-mono text-on-surface-variant mb-2">01 — ACTIVE CHALLENGES</p>
+<p class="font-stat-lg text-stat-lg text-primary">1,248</p>
+</div>
+<div class="p-6 hairline-r hairline-b md:hairline-b-0">
+<p class="font-label-mono text-label-mono text-on-surface-variant mb-2">02 — CITIZEN INTAKES</p>
+<p class="font-stat-lg text-stat-lg text-primary">8,932</p>
+</div>
+<div class="p-6 hairline-r hairline-b md:hairline-b-0 bg-surface-container-low">
+<p class="font-label-mono text-label-mono text-on-surface-variant mb-2">03 — PENDING REVIEW</p>
+<p class="font-stat-lg text-stat-lg text-secondary">412</p>
+</div>
+<div class="p-6">
+<p class="font-label-mono text-label-mono text-on-surface-variant mb-2">04 — SYSTEM STATUS</p>
+<div class="inline-flex items-center gap-2 border border-on-tertiary-container bg-on-tertiary-container/10 px-2 py-1">
+<span class="w-2 h-2 rounded-full bg-on-tertiary-container"></span>
+<span class="font-label-mono text-label-mono text-on-tertiary-container uppercase">Operational</span>
+</div>
+</div>
+</div>
+<!-- Layout Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+<!-- Activity Log (Registry Style) -->
+<div class="lg:col-span-2">
+<h3 class="font-headline-md text-headline-md text-primary mb-4 hairline-b pb-2">Recent Filings</h3>
+<div class="w-full">
+<!-- Table Header -->
+<div class="flex items-center px-4 h-[48px] bg-[#C9C3B4]/20 font-label-mono text-label-mono text-primary font-bold">
+<div class="w-16">IDX</div>
+<div class="flex-1">SUBJECT MATTER</div>
+<div class="w-32">DATE</div>
+<div class="w-32">STATUS</div>
+</div>
+<!-- Table Rows -->
+<div class="flex items-center px-4 h-[48px] hairline-b hover:bg-surface-container-low transition-colors cursor-pointer">
+<div class="w-16 font-label-mono text-label-mono text-on-surface-variant">01</div>
+<div class="flex-1 font-body-md text-body-md truncate pr-4">Urban Mobility Challenge #882</div>
+<div class="w-32 font-label-mono text-label-mono">2023-10-24</div>
+<div class="w-32">
+<span class="border border-on-tertiary-container bg-on-tertiary-container/10 text-on-tertiary-container font-label-mono text-[10px] px-1 py-0.5 uppercase">Approved</span>
+</div>
+</div>
+<div class="flex items-center px-4 h-[48px] hairline-b hover:bg-surface-container-low transition-colors cursor-pointer">
+<div class="w-16 font-label-mono text-label-mono text-on-surface-variant">02</div>
+<div class="flex-1 font-body-md text-body-md truncate pr-4">Water Scarcity Initiative Intake</div>
+<div class="w-32 font-label-mono text-label-mono">2023-10-24</div>
+<div class="w-32">
+<span class="border border-secondary bg-secondary/10 text-secondary font-label-mono text-[10px] px-1 py-0.5 uppercase">Pending</span>
+</div>
+</div>
+<div class="flex items-center px-4 h-[48px] hairline-b hover:bg-surface-container-low transition-colors cursor-pointer">
+<div class="w-16 font-label-mono text-label-mono text-on-surface-variant">03</div>
+<div class="flex-1 font-body-md text-body-md truncate pr-4">University Partnership Agreement - Tech</div>
+<div class="w-32 font-label-mono text-label-mono">2023-10-23</div>
+<div class="w-32">
+<span class="border border-outline bg-surface-variant text-on-surface-variant font-label-mono text-[10px] px-1 py-0.5 uppercase">Archived</span>
+</div>
+</div>
+<div class="flex items-center px-4 h-[48px] hairline-b hover:bg-surface-container-low transition-colors cursor-pointer">
+<div class="w-16 font-label-mono text-label-mono text-on-surface-variant">04</div>
+<div class="flex-1 font-body-md text-body-md truncate pr-4">Healthcare Access Data Logging</div>
+<div class="w-32 font-label-mono text-label-mono">2023-10-22</div>
+<div class="w-32">
+<span class="border border-on-tertiary-container bg-on-tertiary-container/10 text-on-tertiary-container font-label-mono text-[10px] px-1 py-0.5 uppercase">Approved</span>
+</div>
+</div>
+</div>
+<button class="mt-6 border-[1.5px] border-primary text-primary font-body-md text-body-md py-2 px-4 rounded hover:bg-surface-container-high transition-colors">
+                        View Complete Ledger
+                    </button>
+</div>
+<!-- Secondary Panel -->
+<div class="lg:col-span-1 flex flex-col gap-gutter">
+<div class="bg-surface-container p-6 hairline-t hairline-b hairline-l hairline-r">
+<h4 class="font-headline-sm text-headline-sm text-primary mb-4">Quick Actions</h4>
+<div class="flex flex-col gap-3">
+<button class="w-full text-left flex items-center justify-between px-4 py-3 bg-background hairline-t hairline-b hairline-l hairline-r hover:border-primary transition-colors">
+<span class="font-body-md text-body-md font-bold">Process Intakes</span>
+<span class="material-symbols-outlined text-on-surface-variant">arrow_forward</span>
+</button>
+<button class="w-full text-left flex items-center justify-between px-4 py-3 bg-background hairline-t hairline-b hairline-l hairline-r hover:border-primary transition-colors">
+<span class="font-body-md text-body-md font-bold">Audit Queue</span>
+<span class="material-symbols-outlined text-on-surface-variant">arrow_forward</span>
+</button>
+<button class="w-full text-left flex items-center justify-between px-4 py-3 bg-background hairline-t hairline-b hairline-l hairline-r hover:border-primary transition-colors">
+<span class="font-body-md text-body-md font-bold">Generate Report</span>
+<span class="material-symbols-outlined text-on-surface-variant">arrow_forward</span>
+</button>
+</div>
+</div>
+<div class="p-6 hairline-t hairline-b hairline-l hairline-r bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4IiBoZWlnaHQ9IjgiPgo8cmVjdCB3aWR0aD0iOCIgaGVpZ2h0PSI4IiBmaWxsPSIjZmNmOWVmIj48L3JlY3Q+CjxwYXRoIGQ9Ik0wIDBMOCA4Wk04IDBMMCA4WiIgc3Ryb2tlPSIjZTFlMmUxIiBzdHJva2Utd2lkdGg9IjEiPjwvcGF0aD4KPC9zdmc+')]">
+<div class="bg-background/90 p-4">
+<h4 class="font-label-mono text-label-mono text-on-surface-variant mb-2">SYSTEM NOTICES</h4>
+<p class="font-body-sm text-body-sm mb-2">Scheduled maintenance for the Innovation Ledger database will occur on Friday at 0200 hrs.</p>
+<a class="font-label-mono text-label-mono text-primary underline" href="#">Acknowledge</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>
