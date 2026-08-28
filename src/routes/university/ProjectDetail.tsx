@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useData } from '../../context/DataContext';
 import { StatusStamp } from '../../components/common/StatusStamp';
@@ -9,32 +9,24 @@ import { Deliverable, PatentRecord, TestingLog } from '../../types';
 
 export const ProjectDetail: React.FC = () => {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const { user } = useAuth();
   const { projects, toggleMilestone } = useData();
 
-  const project = projects[0] || {
-    id: 'prj-01',
-    trackingId: 'PRJ-2026-001',
-    title: 'Low-Cost Solar Desalination for Arid Agricultural Zones',
-    abstract: 'Design and deploy modular thermal solar distillation units for smallholder farmers suffering from high groundwater salinity.',
-    category: 'Water & Clean Energy',
-    leadInstitution: user?.organizationName || 'MIT Civic Tech & Energy Lab',
-    leadPI: user?.name || 'Dr. Elena Rostova',
-    budgetAllocated: '$145,000 Statutory Grant',
-    lifecycleStage: 'university' as const,
-    kanbanStage: 'IN_PROGRESS' as const,
-    milestones: [],
-    deliverables: [],
-    testingLogs: [],
-    patents: [],
-  };
+  const projectId = searchParams.get('projectId');
+  const project = projects.find((item) => item.id === projectId || item.trackingId === projectId);
 
   const [activeTab, setActiveTab] = useState<'milestones' | 'deliverables' | 'testing' | 'patents'>('milestones');
   const [notification, setNotification] = useState('');
 
-  const handleToggle = (mId: string) => {
-    toggleMilestone(project.id, mId);
-    setNotification('Milestone verification status updated.');
+  const handleToggle = async (mId: string) => {
+    if (!project) return;
+    try {
+      await toggleMilestone(project.id, mId);
+      setNotification('Milestone verification status updated.');
+    } catch {
+      setNotification('Unable to update milestone status.');
+    }
     setTimeout(() => setNotification(''), 3000);
   };
 
@@ -44,7 +36,7 @@ export const ProjectDetail: React.FC = () => {
       accessor: (item) => (
         <div>
           <span className="font-mono text-xs font-bold text-[#43aeff] mr-2">{item.code}</span>
-          <span className="font-bold text-white">{item.title}</span>
+          <span className="font-bold text-[#1A2614]">{item.title}</span>
           <p className="text-xs text-[#6B7B5E] mt-0.5">{item.type} • {item.fileSize || '2.4 MB'}</p>
         </div>
       ),
@@ -75,7 +67,7 @@ export const ProjectDetail: React.FC = () => {
       accessor: (item) => (
         <div>
           <span className="font-mono text-xs font-bold text-[#43aeff] block">{item.filingNumber}</span>
-          <span className="font-bold text-white text-sm">{item.title}</span>
+          <span className="font-bold text-[#1A2614] text-sm">{item.title}</span>
           <p className="text-xs text-[#6B7B5E] mt-0.5">Assignees: {item.assignees.join(', ')}</p>
         </div>
       ),
@@ -99,6 +91,39 @@ export const ProjectDetail: React.FC = () => {
     },
   ];
 
+  if (!project) {
+    return (
+      <div className="space-y-6 animate-fade-in">
+        <button
+          onClick={() => navigate('/university/projects')}
+          className="font-mono text-xs text-[#6B7B5E] hover:text-[#cf55fe] flex items-center gap-1.5 transition-colors cursor-pointer"
+        >
+          <span>← Back to Project Kanban</span>
+        </button>
+
+        <div className="rounded-2xl ss-card p-12 text-center space-y-4 shadow-[0_2px_12px_rgba(45,74,45,0.08)]">
+          <div className="w-12 h-12 rounded-full mx-auto flex items-center justify-center bg-red-500/10 text-red-400">
+            <span className="material-symbols-outlined text-2xl">folder_off</span>
+          </div>
+          <div className="space-y-1 max-w-md mx-auto">
+            <h3 className="font-sans font-bold text-lg text-[#1A2614]">Project Dossier Not Found</h3>
+            <p className="font-sans text-xs text-[#6B7B5E]">
+              {projectId ? `No active research dossier found with ID "${projectId}".` : 'No project was specified in the route.'}
+            </p>
+          </div>
+          <div className="pt-2 flex justify-center gap-3">
+            <button
+              onClick={() => navigate('/university/projects')}
+              className="finanex-button-primary text-xs font-mono py-2 px-5 font-bold uppercase cursor-pointer"
+            >
+              Browse Active Projects
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-6 animate-fade-in">
       {/* Back navigation */}
@@ -120,7 +145,7 @@ export const ProjectDetail: React.FC = () => {
               <StatusStamp label={project.kanbanStage.replace('_', ' ')} variant="copper" size="sm" dot />
               <StatusStamp label={project.category} variant="neutral" size="sm" />
             </div>
-            <h2 className="font-sans text-2xl md:text-3xl text-white font-extrabold tracking-tight">
+            <h2 className="font-sans text-2xl md:text-3xl text-[#1A2614] font-extrabold tracking-tight">
               {project.title}
             </h2>
             <p className="font-sans text-sm text-[#2C3B28] mt-2 leading-relaxed max-w-3xl">
@@ -131,11 +156,11 @@ export const ProjectDetail: React.FC = () => {
           <div className="flex flex-col gap-3 min-w-[220px] md:border-l md:border-[rgba(58,92,53,0.15)] md:pl-6">
             <div>
               <span className="font-mono text-[10px] text-[#6B7B5E] uppercase block font-semibold">Principal Investigator</span>
-              <p className="font-bold text-xs text-white mt-0.5">{project.leadPI || user?.name}</p>
+              <p className="font-bold text-xs text-[#1A2614] mt-0.5">{project.leadPI || user?.name}</p>
             </div>
             <div>
               <span className="font-mono text-[10px] text-[#6B7B5E] uppercase block font-semibold">Academic Institution</span>
-              <p className="font-bold text-xs text-white mt-0.5">{project.leadInstitution || user?.organizationName}</p>
+              <p className="font-bold text-xs text-[#1A2614] mt-0.5">{project.leadInstitution || user?.organizationName}</p>
             </div>
             <div>
               <span className="font-mono text-[10px] text-[#6B7B5E] uppercase block font-semibold">Statutory Grant</span>
@@ -190,7 +215,7 @@ export const ProjectDetail: React.FC = () => {
         {/* Tab 1: Milestones */}
         {activeTab === 'milestones' && (
           <div className="rounded-2xl ss-card p-6 space-y-4 shadow-[0_2px_12px_rgba(45,74,45,0.08)]">
-            <h3 className="font-sans text-xl text-white font-bold tracking-tight">
+            <h3 className="font-sans text-xl text-[#1A2614] font-bold tracking-tight">
               Formal Milestone Verification Checklist
             </h3>
             <div className="space-y-3">
@@ -249,7 +274,7 @@ export const ProjectDetail: React.FC = () => {
         {/* Tab 3: Testing */}
         {activeTab === 'testing' && (
           <div className="rounded-2xl ss-card p-6 space-y-4 shadow-[0_2px_12px_rgba(45,74,45,0.08)]">
-            <h3 className="font-sans text-xl text-white font-bold tracking-tight">
+            <h3 className="font-sans text-xl text-[#1A2614] font-bold tracking-tight">
               Benchtop & Municipal Field Validation Logs
             </h3>
             {project.testingLogs.length === 0 ? (

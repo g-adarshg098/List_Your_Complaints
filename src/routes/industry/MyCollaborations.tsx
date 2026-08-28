@@ -8,13 +8,37 @@ import { LifecycleTracker } from '../../components/common/LifecycleTracker';
 export const MyCollaborations: React.FC = () => {
   const navigate = useNavigate();
   const { user } = useAuth();
-  const { collaborations } = useData();
+  const { collaborations, projects } = useData();
 
   const [notification, setNotification] = useState('');
 
   const handleDownloadMOU = (code: string) => {
-    setNotification(`Statutory Co-Development Agreement for ${code} downloaded (PDF).`);
+    const collab = collaborations.find((c) => c.code === code);
+    const content = `STATUTORY CO-DEVELOPMENT MEMORANDUM OF UNDERSTANDING\n=======================================================\n\nMoU Reference: ${code}\nInitiative: ${collab?.title || 'Joint Industry Translation'}\nCorporate Partner: ${collab?.corporateLiaison || companyDisplay}\nPartner University: ${collab?.universityPartner || 'Accredited Academic Institution'}\nLead Academic PI: ${collab?.leadAcademicPI || 'Assigned PI'}\nCapital Commitment: ${collab?.budgetCommitted || '$120,000'}\nPartnership Stage: ${collab?.partnershipStage || 'STAGE 4: CO-DEVELOPMENT'}\nStatus: ${collab?.status || 'AGREEMENT_FINALIZED'}\nTimestamp: ${new Date().toISOString()}\n\nThis statutory document certifies formal co-development under the National Innovation Framework.`;
+    const blob = new Blob([content], { type: 'text/plain;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.setAttribute('download', `MoU_${code}_Statutory_Agreement.txt`);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+
+    setNotification(`Statutory Co-Development Agreement for ${code} downloaded.`);
     setTimeout(() => setNotification(''), 4000);
+  };
+
+  const handleInspectWorkspace = (collab: typeof collaborations[0]) => {
+    const matchingProject = projects.find(
+      (p) => p.title.toLowerCase() === collab.title.toLowerCase() || p.trackingId === collab.code
+    ) || projects[0];
+
+    if (matchingProject) {
+      navigate(`/university/project-detail?projectId=${encodeURIComponent(matchingProject.id)}`);
+    } else {
+      navigate('/university/projects');
+    }
   };
 
   const companyDisplay = user?.organizationName || 'Corporate Innovation Consortia';
@@ -31,8 +55,8 @@ export const MyCollaborations: React.FC = () => {
                 Corporate Alliances Ledger • {companyDisplay}
               </span>
             </div>
-            <h2 className="font-sans text-3xl sm:text-4xl text-white font-extrabold tracking-tight">
-              Active Industry <span className="finanex-gradient-text">Alliances</span>
+            <h2 className="font-sans text-3xl sm:text-4xl text-[#1A2614] font-extrabold tracking-tight">
+              Active Industry <span className="text-[#8A5A00]">Alliances</span>
             </h2>
             <p className="font-sans text-[#2C3B28] text-sm max-w-2xl leading-relaxed">
               Track multi-lateral joint ventures, testbed deployments, funding pledges, and milestone deliveries with accredited university partners.
@@ -76,11 +100,11 @@ export const MyCollaborations: React.FC = () => {
                     <StatusStamp label={collab.stageBadge} variant="copper" size="sm" dot />
                     <StatusStamp label={collab.status} variant="green" size="sm" />
                   </div>
-                  <h3 className="font-sans text-xl text-white font-bold tracking-tight">
+                  <h3 className="font-sans text-xl text-[#1A2614] font-bold tracking-tight">
                     {collab.title}
                   </h3>
                   <p className="font-sans text-xs text-[#6B7B5E]">
-                    Academic Partner: <strong className="text-white">{collab.universityPartner}</strong> (Lead PI: {collab.leadAcademicPI})
+                    Academic Partner: <strong className="text-[#1A2614]">{collab.universityPartner}</strong> (Lead PI: {collab.leadAcademicPI})
                   </p>
                 </div>
 
@@ -123,7 +147,7 @@ export const MyCollaborations: React.FC = () => {
                   Download Executed MoU
                 </button>
                 <button
-                  onClick={() => navigate('/university/project-detail')}
+                  onClick={() => handleInspectWorkspace(collab)}
                   className="finanex-button-primary text-xs font-mono py-2 px-5 font-bold uppercase cursor-pointer"
                 >
                   Inspect Shared Workspace →

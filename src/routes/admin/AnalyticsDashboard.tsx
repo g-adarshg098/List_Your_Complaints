@@ -44,7 +44,26 @@ export const AnalyticsDashboard: React.FC = () => {
   ];
 
   const handleExportReport = () => {
-    setNotification('Statutory Impact Report generated and exported (PDF & CSV).');
+    const headers = ['Institution / Center of Excellence', 'Active Projects', 'Completed', 'Patents', 'Impact Index Score'];
+    const rows = UNIVERSITY_PARTICIPATION_LEDGER.map((u) => [
+      `"${u.institution}"`,
+      u.activeProjects,
+      u.completed,
+      u.patents,
+      `${u.impactScore}/100`,
+    ]);
+    const csvContent = [headers.join(','), ...rows.map((r) => r.join(','))].join('\n');
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.setAttribute('download', 'statutory-impact-report.csv');
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+
+    setNotification('Statutory Impact Report CSV generated and downloaded successfully.');
     setTimeout(() => setNotification(''), 4000);
   };
 
@@ -52,7 +71,7 @@ export const AnalyticsDashboard: React.FC = () => {
     {
       header: 'Institution / Center of Excellence',
       accessor: (item) => (
-        <span className="font-bold text-white text-sm">{item.institution}</span>
+        <span className="font-bold text-[#1A2614] text-sm">{item.institution}</span>
       ),
       width: '45%',
     },
@@ -74,7 +93,7 @@ export const AnalyticsDashboard: React.FC = () => {
     {
       header: 'Impact Index',
       accessor: (item) => (
-        <span className="font-mono text-xs font-bold text-white bg-white/[0.04] px-2.5 py-1 rounded-full border border-[rgba(58,92,53,0.15)]">
+        <span className="font-mono text-xs font-bold text-[#1A2614] bg-black/[0.04] px-2.5 py-1 rounded-full border border-[rgba(58,92,53,0.15)]">
           {item.impactScore}/100
         </span>
       ),
@@ -113,8 +132,8 @@ export const AnalyticsDashboard: React.FC = () => {
                 National Statistical Bureau • {directorateDisplay}
               </span>
             </div>
-            <h2 className="font-sans text-3xl sm:text-4xl text-white font-extrabold tracking-tight">
-              Statistical Analytics <span className="finanex-gradient-text">Overview</span>
+            <h2 className="font-sans text-3xl sm:text-4xl text-[#1A2614] font-extrabold tracking-tight">
+              Statistical Analytics <span className="text-[#8A5A00]">Overview</span>
             </h2>
             <p className="font-sans text-[#2C3B28] text-sm max-w-2xl leading-relaxed">
               Telemetry tracking {challenges.length + 1240} societal challenge intake records, academic resolution throughput, and institutional translation velocity.

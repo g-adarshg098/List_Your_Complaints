@@ -88,9 +88,10 @@
    SOCIOSYNC BRAND GRADIENTS & SIGNATURE UTILITIES
    ========================================================================== */
 
-/* Gradient text — green-to-amber brand */
+/* Gradient text — high-contrast green-to-amber brand */
 .finanex-gradient-text {
-  background-image: linear-gradient(90deg, #4A6741 0%, #D4A017 55%, #C8960C 100%);
+  color: #1A2614;
+  background-image: linear-gradient(90deg, #2D4A2D 0%, #8A5A00 55%, #6B4000 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;

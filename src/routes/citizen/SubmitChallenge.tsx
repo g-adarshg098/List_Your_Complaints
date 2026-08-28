@@ -30,12 +30,19 @@ export const SubmitChallenge: React.FC = () => {
     return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
   };
 
+  const MAX_FILE_SIZE = 50 * 1024 * 1024; // 50 MB limit
+
   const handleProcessFile = (file: File) => {
     const isImage = file.type.startsWith('image/');
     const isVideo = file.type.startsWith('video/');
 
     if (!isImage && !isVideo) {
       alert('Please upload a valid image (PNG, JPG, WEBP) or video (MP4, WEBM, MOV) file as proof.');
+      return;
+    }
+
+    if (file.size > MAX_FILE_SIZE) {
+      alert('Proof files must be 50 MB or smaller.');
       return;
     }
 
@@ -96,7 +103,9 @@ export const SubmitChallenge: React.FC = () => {
       priority,
       citizenOrigin: `${user?.organizationName || 'Civil Society Forum'}${district ? ', ' + district : ''}`,
       district,
+      affectedPopulation,
       desiredOutcome,
+      submittedBy: user?.id,
       proofAttachment: proofAttachment || undefined,
     });
 

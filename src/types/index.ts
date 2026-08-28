@@ -71,6 +71,11 @@ export interface Challenge {
   teamMembers?: string[];
   duplicateMatchPercentage?: number;
   duplicateChallengeId?: string;
+  district?: string;
+  affectedPopulation?: string;
+  desiredOutcome?: string;
+  submittedBy?: string;
+  citizenNotes?: string[];
   proofAttachment?: ProblemProofAttachment;
 }
 
@@ -160,6 +165,7 @@ export interface IndustryCollaboration {
   budgetCommitted: string;
   lifecycleStage: LifecycleStage;
   status: 'ACTIVE' | 'AGREEMENT_FINALIZED' | 'FIELD_TRIAL' | 'COMMERCIAL_SCALE';
+  documentUrl?: string;
 }
 
 export interface AdminStatOverview {

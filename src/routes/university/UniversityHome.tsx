@@ -19,7 +19,16 @@ export const UniversityHome: React.FC = () => {
   const [studentResearchers, setStudentResearchers] = useState('S. Gupta (PostDoc), L. Chen (PhD)');
   const [successToast, setSuccessToast] = useState('');
 
-  const awaitingTeam = challenges.filter((c) => c.status === 'AWAITING_TEAM');
+  const userOrg = (user?.organizationName || user?.institution || '').toLowerCase();
+  const scopedChallenges = user?.role === 'admin' || !userOrg
+    ? challenges
+    : challenges.filter((c) => {
+        if (!c.assignedUniversity) return false;
+        const assigned = c.assignedUniversity.toLowerCase();
+        return assigned.includes(userOrg) || userOrg.includes(assigned);
+      });
+
+  const awaitingTeam = scopedChallenges.filter((c) => c.status === 'AWAITING_TEAM');
   const activeProjectsCount = projects.filter((p) => p.kanbanStage !== 'PILOTED').length;
   const proposalCount = projects.filter((p) => p.kanbanStage === 'PROPOSAL_SUBMITTED').length;
   const completedCount = projects.filter((p) => p.kanbanStage === 'APPROVED' || p.kanbanStage === 'PILOTED').length;
@@ -28,28 +37,28 @@ export const UniversityHome: React.FC = () => {
     {
       index: '01',
       label: 'Assigned Challenges',
-      value: challenges.length,
+      value: scopedChallenges.length,
       subtext: `${awaitingTeam.length} pending squad allocation`,
       variant: 'secondary' as const,
     },
     {
       index: '02',
       label: 'Active Projects',
-      value: activeProjectsCount || 6,
+      value: activeProjectsCount,
       subtext: `${projects.length} multidisciplinary dossiers`,
       variant: 'primary' as const,
     },
     {
       index: '03',
       label: 'Proposals Submitted',
-      value: proposalCount || 9,
+      value: proposalCount,
       subtext: 'Under industry & directorate review',
       variant: 'primary' as const,
     },
     {
       index: '04',
       label: 'Completed Initiatives',
-      value: completedCount || 12,
+      value: completedCount,
       subtext: 'Patents filed & community pilots',
       variant: 'tertiary' as const,
     },
@@ -88,11 +97,11 @@ export const UniversityHome: React.FC = () => {
                 Academic Command Center • {institutionDisplay} ({departmentDisplay})
               </span>
             </div>
-            <h2 className="font-sans text-3xl sm:text-4xl text-white font-extrabold tracking-tight">
-              University Representative <span className="finanex-gradient-text">Overview</span>
+            <h2 className="font-sans text-3xl sm:text-4xl text-[#1A2614] font-extrabold tracking-tight">
+              University Representative <span className="text-[#8A5A00]">Overview</span>
             </h2>
             <p className="font-sans text-[#2C3B28] text-sm max-w-2xl leading-relaxed">
-              Welcome back, <strong className="text-white">{user?.name || 'Academic Investigator'}</strong>. Manage assigned civic challenges, organize faculty-student research squads, and track translation to industry.
+              Welcome back, <strong className="text-[#1A2614]">{user?.name || 'Academic Investigator'}</strong>. Manage assigned civic challenges, organize faculty-student research squads, and track translation to industry.
             </p>
           </div>
           <div className="flex flex-wrap gap-2.5">
@@ -119,7 +128,7 @@ export const UniversityHome: React.FC = () => {
             <span className="material-symbols-outlined text-base">check_circle</span>
             <span>{successToast}</span>
           </div>
-          <button onClick={() => setSuccessToast('')} className="text-white hover:opacity-75">
+          <button onClick={() => setSuccessToast('')} className="text-[#1A2614] hover:opacity-75">
             ✕
           </button>
         </div>
@@ -132,7 +141,7 @@ export const UniversityHome: React.FC = () => {
       <div className="space-y-5">
         <div className="flex justify-between items-end border-b border-[rgba(58,92,53,0.15)] pb-3">
           <div>
-            <h3 className="font-sans text-xl sm:text-2xl text-white font-bold tracking-tight">
+            <h3 className="font-sans text-xl sm:text-2xl text-[#1A2614] font-bold tracking-tight">
               Challenges Awaiting Team Formation
             </h3>
             <p className="font-sans text-xs text-[#6B7B5E] mt-0.5">
@@ -175,18 +184,18 @@ export const UniversityHome: React.FC = () => {
                 </div>
 
                 <div>
-                  <h4 className="font-sans text-lg sm:text-xl text-white font-bold tracking-tight">
+                  <h4 className="font-sans text-lg sm:text-xl text-[#1A2614] font-bold tracking-tight">
                     {item.title}
                   </h4>
                   <p className="font-sans text-sm text-[#2C3B28] mt-1 leading-relaxed">
                     {item.description}
                   </p>
                   <div className="mt-3 flex flex-wrap items-center gap-4 text-xs font-mono text-[#6B7B5E]">
-                    <span>Origin: <strong className="text-white">{item.citizenOrigin}</strong></span>
+                    <span>Origin: <strong className="text-[#1A2614]">{item.citizenOrigin}</strong></span>
                     <span>•</span>
-                    <span>Suggested Lab: <strong className="text-[#cf55fe]">{item.matchedDepartment}</strong></span>
+                    <span>Suggested Lab: <strong className="text-[#8A5A00]">{item.matchedDepartment}</strong></span>
                     <span>•</span>
-                    <span>Routed: <strong className="text-white">{item.routingDate}</strong></span>
+                    <span>Routed: <strong className="text-[#1A2614]">{item.routingDate}</strong></span>
                   </div>
                 </div>
 
@@ -221,7 +230,7 @@ export const UniversityHome: React.FC = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
         {/* Upcoming Milestone Deadlines */}
         <div className="rounded-2xl ss-card p-6 shadow-[0_2px_12px_rgba(45,74,45,0.08)]">
-          <h4 className="font-sans text-base text-white font-bold border-b border-[rgba(58,92,53,0.15)] pb-3 mb-4 flex items-center justify-between">
+          <h4 className="font-sans text-base text-[#1A2614] font-bold border-b border-[rgba(58,92,53,0.15)] pb-3 mb-4 flex items-center justify-between">
             <span>Upcoming Milestone Deadlines</span>
             <span className="font-mono text-xs text-[#6B7B5E]">Q3/Q4 2026</span>
           </h4>
@@ -229,7 +238,7 @@ export const UniversityHome: React.FC = () => {
             {projects.slice(0, 2).map((proj, idx) => (
               <div key={proj.id || idx} className="p-3 rounded-2xl border border-[rgba(58,92,53,0.15)] bg-white/[0.02] flex justify-between items-center">
                 <div>
-                  <p className="font-bold text-white text-sm">{proj.trackingId}: {proj.title}</p>
+                  <p className="font-bold text-[#1A2614] text-sm">{proj.trackingId}: {proj.title}</p>
                   <p className="text-[#6B7B5E] mt-0.5">{proj.milestones[0]?.title || 'Baseline Specification'}</p>
                 </div>
                 <span className="font-mono text-[#cf55fe] font-bold text-xs bg-[#cf55fe]/10 px-2.5 py-1 rounded-full border border-[#cf55fe]/30">

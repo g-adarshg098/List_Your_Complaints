@@ -1,28 +1,36 @@
 import React, { useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate, Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { SocioSyncLogo } from '../components/common/SocioSyncLogo';
 
 export const Login: React.FC = () => {
   const { login, getHomeRouteForRole } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
     if (!email.trim()) { setError('Please enter your registered institutional or citizen email.'); return; }
     if (!password) { setError('Please enter your account passcode.'); return; }
 
     setIsSubmitting(true);
-    const result = login(email, password);
-    if (result.success && result.role) {
-      navigate(getHomeRouteForRole(result.role), { replace: true });
-    } else {
-      setError(result.error || 'Authentication failed. Please verify your credentials.');
+    try {
+      const result = await login(email, password);
+      if (result.success && result.role) {
+        const stateFrom = (location.state as { from?: { pathname?: string } })?.from?.pathname;
+        const destination = stateFrom && stateFrom !== '/login' ? stateFrom : getHomeRouteForRole(result.role);
+        navigate(destination, { replace: true });
+      } else {
+        setError(result.error || 'Authentication failed. Please verify your credentials.');
+        setIsSubmitting(false);
+      }
+    } catch {
+      setError('An unexpected authentication error occurred. Please try again.');
       setIsSubmitting(false);
     }
   };

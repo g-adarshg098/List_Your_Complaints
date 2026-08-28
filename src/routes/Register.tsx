@@ -53,16 +53,57 @@ export const Register: React.FC = () => {
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
-    if (password !== confirmPassword) { setError('Passwords do not match.'); return; }
-    if (password.length < 6) { setError('Passcode must be at least 6 characters.'); return; }
-    if (!organizationName.trim()) { setError('Please provide your organization or civic body name.'); return; }
-    if (!designation.trim()) { setError('Please provide your official role or title.'); return; }
+
+    const normalizedName = name.trim();
+    const normalizedEmail = email.trim().toLowerCase();
+    const namePattern = /^[A-Za-z][A-Za-z\s.'-]{1,99}$/;
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+    if (!namePattern.test(normalizedName)) {
+      setError('Please provide a valid name with at least two letters (alphabetic characters only).');
+      return;
+    }
+    if (!emailPattern.test(normalizedEmail)) {
+      setError('Please provide a complete and valid email address (e.g. name@domain.com).');
+      return;
+    }
+    if (password.length < 6) {
+      setError('Security passcode must be at least 6 characters.');
+      return;
+    }
+    if (password !== confirmPassword) {
+      setError('Passwords do not match.');
+      return;
+    }
+    if (!organizationName.trim()) {
+      setError('Please provide your organization or civic body name.');
+      return;
+    }
+    if (!designation.trim()) {
+      setError('Please provide your official role or title.');
+      return;
+    }
+
     setIsSubmitting(true);
-    const result = register({ name, email, password, organizationType, organizationName, designation, department, sectorFocus });
-    if (!result.success) { setError(result.error || 'Failed to register.'); setIsSubmitting(false); return; }
+    const result = await register({
+      name: normalizedName,
+      email: normalizedEmail,
+      password,
+      organizationType,
+      organizationName: organizationName.trim(),
+      designation: designation.trim(),
+      department: department.trim(),
+      sectorFocus,
+    });
+
+    if (!result.success || !result.role) {
+      setError(result.error || 'Failed to register.');
+      setIsSubmitting(false);
+      return;
+    }
     const target = getHomeRouteForRole(result.role);
     navigate(target, { replace: true });
   };
@@ -131,7 +172,7 @@ export const Register: React.FC = () => {
           {error && (
             <div className="p-3.5 rounded-2xl bg-[#ff8262]/10 border border-[#ff8262]/30 text-[#ff8262] font-mono text-xs flex items-center justify-between">
               <span>⚠ {error}</span>
-              <button onClick={() => setError('')} className="text-white hover:opacity-80">✕</button>
+              <button type="button" onClick={() => setError('')} className="text-white hover:opacity-80">✕</button>
             </div>
           )}
 
@@ -139,36 +180,98 @@ export const Register: React.FC = () => {
             {/* Personal & Account Identity */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-1.5">
-                <label className="font-mono text-xs font-semibold text-[#4A6741] uppercase tracking-wider block">Full Legal / Professional Name *</label>
-                <input type="text" required value={name} onChange={e => setName(e.target.value)} placeholder="e.g. Prof. Rajesh Sharma, Sarah Jenkins" className="w-full bg-[#030712] border border-[#3A5C35]/15 rounded-2xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-[#cf55fe] transition-all" />
+                <label htmlFor="registration-name" className="font-mono text-xs font-semibold text-[#4A6741] uppercase tracking-wider block">
+                  Full Legal / Professional Name *
+                </label>
+                <input
+                  id="registration-name"
+                  name="name"
+                  type="text"
+                  required
+                  minLength={2}
+                  maxLength={100}
+                  pattern="^[A-Za-z][A-Za-z\s.'-]{1,99}$"
+                  autoComplete="name"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="e.g. Prof. Rajesh Sharma, Sarah Jenkins"
+                  className="w-full bg-[#030712] border border-[#3A5C35]/15 rounded-2xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-[#cf55fe] transition-all"
+                />
               </div>
               <div className="space-y-1.5">
-                <label className="font-mono text-xs font-semibold text-[#4A6741] uppercase tracking-wider block">Email Address *</label>
-                <input type="email" required value={email} onChange={e => setEmail(e.target.value)} placeholder={
-                  organizationType === 'university' ? 'e.g. researcher@iitd.ac.in' :
-                  organizationType === 'industry' ? 'e.g. partner@corp.com' :
-                  organizationType === 'admin' ? 'e.g. registrar@registry.gov' :
-                  'e.g. citizen@community.org'}
-                  className="w-full bg-[#030712] border border-[#3A5C35]/15 rounded-2xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-[#cf55fe] transition-all" />
+                <label htmlFor="registration-email" className="font-mono text-xs font-semibold text-[#4A6741] uppercase tracking-wider block">
+                  Email Address *
+                </label>
+                <input
+                  id="registration-email"
+                  name="email"
+                  type="email"
+                  required
+                  pattern="^[^\s@]+@[^\s@]+\.[^\s@]{2,}$"
+                  autoComplete="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder={
+                    organizationType === 'university' ? 'e.g. researcher@iitd.ac.in' :
+                    organizationType === 'industry' ? 'e.g. partner@corp.com' :
+                    organizationType === 'admin' ? 'e.g. registrar@registry.gov' :
+                    'e.g. citizen@community.org'
+                  }
+                  className="w-full bg-[#030712] border border-[#3A5C35]/15 rounded-2xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-[#cf55fe] transition-all"
+                />
               </div>
             </div>
 
             {/* Passwords */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-1.5">
-                <label className="font-mono text-xs font-semibold text-[#4A6741] uppercase tracking-wider block">Security Passcode *</label>
-                <input type="password" required value={password} onChange={e => setPassword(e.target.value)} placeholder="Minimum 6 characters" className="w-full bg-[#030712] border border-[#3A5C35]/15 rounded-2xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-[#cf55fe] transition-all" />
+                <label htmlFor="registration-password" className="font-mono text-xs font-semibold text-[#4A6741] uppercase tracking-wider block">
+                  Security Passcode *
+                </label>
+                <input
+                  id="registration-password"
+                  name="password"
+                  type="password"
+                  required
+                  minLength={6}
+                  autoComplete="new-password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Minimum 6 characters"
+                  className="w-full bg-[#030712] border border-[#3A5C35]/15 rounded-2xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-[#cf55fe] transition-all"
+                />
               </div>
               <div className="space-y-1.5">
-                <label className="font-mono text-xs font-semibold text-[#4A6741] uppercase tracking-wider block">Confirm Passcode *</label>
-                <input type="password" required value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)} placeholder="Re-enter security passcode" className="w-full bg-[#030712] border border-[#3A5C35]/15 rounded-2xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-[#cf55fe] transition-all" />
+                <label htmlFor="registration-confirm-password" className="font-mono text-xs font-semibold text-[#4A6741] uppercase tracking-wider block">
+                  Confirm Passcode *
+                </label>
+                <input
+                  id="registration-confirm-password"
+                  name="confirmPassword"
+                  type="password"
+                  required
+                  minLength={6}
+                  autoComplete="new-password"
+                  value={confirmPassword}
+                  onChange={(e) => setConfirmPassword(e.target.value)}
+                  placeholder="Re-enter security passcode"
+                  className="w-full bg-[#030712] border border-[#3A5C35]/15 rounded-2xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-[#cf55fe] transition-all"
+                />
               </div>
             </div>
 
             {/* Role selector */}
             <div className="p-4 rounded-2xl bg-[#EDE9E3] border border-[#3A5C35]/10">
-              <label className="font-mono text-xs font-bold text-[#43aeff] uppercase tracking-wider block">Select Your Role / Entity Classification *</label>
-              <select value={organizationType} onChange={e => handleRoleTypeChange(e.target.value as OrganizationType)} className="w-full bg-[#030712] border border-[#3A5C35]/15 rounded-2xl px-4 py-2.5 text-xs text-white font-semibold focus:outline-none focus:border-[#cf55fe] cursor-pointer transition-all">
+              <label htmlFor="registration-organization-type" className="font-mono text-xs font-bold text-[#43aeff] uppercase tracking-wider block mb-1">
+                Select Your Role / Entity Classification *
+              </label>
+              <select
+                id="registration-organization-type"
+                name="organizationType"
+                value={organizationType}
+                onChange={(e) => handleRoleTypeChange(e.target.value as OrganizationType)}
+                className="w-full bg-[#030712] border border-[#3A5C35]/15 rounded-2xl px-4 py-2.5 text-xs text-white font-semibold focus:outline-none focus:border-[#cf55fe] cursor-pointer transition-all"
+              >
                 <option value="citizen">👥 Citizen Representative / Civil Society / Community NGO</option>
                 <option value="university">🎓 Academic Institution / University / Research Lab</option>
                 <option value="industry">🏭 Private Sector Corporation / Industry Partner</option>
@@ -181,22 +284,64 @@ export const Register: React.FC = () => {
               <div className="space-y-4 pt-3 border-t border-[#3A5C35]/10">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
-                    <label className="font-mono text-xs font-semibold text-[#4A6741] uppercase tracking-wider block">University / Academic Institute Name *</label>
-                    <input type="text" required value={organizationName} onChange={e => setOrganizationName(e.target.value)} placeholder="e.g. IIT Delhi, MIT, Stanford" className="w-full bg-[#030712] border border-[#3A5C35]/15 rounded-2xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-[#cf55fe] transition-all" />
+                    <label htmlFor="registration-uni-org-name" className="font-mono text-xs font-semibold text-[#4A6741] uppercase tracking-wider block">
+                      University / Academic Institute Name *
+                    </label>
+                    <input
+                      id="registration-uni-org-name"
+                      name="organizationName"
+                      type="text"
+                      required
+                      autoComplete="organization"
+                      value={organizationName}
+                      onChange={(e) => setOrganizationName(e.target.value)}
+                      placeholder="e.g. IIT Delhi, MIT, Stanford"
+                      className="w-full bg-[#030712] border border-[#3A5C35]/15 rounded-2xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-[#cf55fe] transition-all"
+                    />
                   </div>
                   <div className="space-y-1.5">
-                    <label className="font-mono text-xs font-semibold text-[#4A6741] uppercase tracking-wider block">Academic Designation / Faculty Role *</label>
-                    <input type="text" required value={designation} onChange={e => setDesignation(e.target.value)} placeholder="e.g. Principal Investigator, Professor" className="w-full bg-[#030712] border border-[#3A5C35]/15 rounded-2xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-[#cf55fe] transition-all" />
+                    <label htmlFor="registration-uni-designation" className="font-mono text-xs font-semibold text-[#4A6741] uppercase tracking-wider block">
+                      Academic Designation / Faculty Role *
+                    </label>
+                    <input
+                      id="registration-uni-designation"
+                      name="designation"
+                      type="text"
+                      required
+                      autoComplete="organization-title"
+                      value={designation}
+                      onChange={(e) => setDesignation(e.target.value)}
+                      placeholder="e.g. Principal Investigator, Professor"
+                      className="w-full bg-[#030712] border border-[#3A5C35]/15 rounded-2xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-[#cf55fe] transition-all"
+                    />
                   </div>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
-                    <label className="font-mono text-xs font-semibold text-[#4A6741] uppercase tracking-wider block">Academic Department / Research Lab *</label>
-                    <input type="text" value={department} onChange={e => setDepartment(e.target.value)} placeholder="e.g. Dept. of Civil & Environmental Eng" className="w-full bg-[#030712] border border-[#3A5C35]/15 rounded-2xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-[#cf55fe] transition-all" />
+                    <label htmlFor="registration-uni-department" className="font-mono text-xs font-semibold text-[#4A6741] uppercase tracking-wider block">
+                      Academic Department / Research Lab *
+                    </label>
+                    <input
+                      id="registration-uni-department"
+                      name="department"
+                      type="text"
+                      value={department}
+                      onChange={(e) => setDepartment(e.target.value)}
+                      placeholder="e.g. Dept. of Civil & Environmental Eng"
+                      className="w-full bg-[#030712] border border-[#3A5C35]/15 rounded-2xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-[#cf55fe] transition-all"
+                    />
                   </div>
                   <div className="space-y-1.5">
-                    <label className="font-mono text-xs font-semibold text-[#4A6741] uppercase tracking-wider block">Research & Translation Domain *</label>
-                    <select value={sectorFocus} onChange={e => setSectorFocus(e.target.value)} className="w-full bg-[#030712] border border-[#3A5C35]/15 rounded-2xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-[#cf55fe] cursor-pointer transition-all">
+                    <label htmlFor="registration-uni-sector-focus" className="font-mono text-xs font-semibold text-[#4A6741] uppercase tracking-wider block">
+                      Research & Translation Domain *
+                    </label>
+                    <select
+                      id="registration-uni-sector-focus"
+                      name="sectorFocus"
+                      value={sectorFocus}
+                      onChange={(e) => setSectorFocus(e.target.value)}
+                      className="w-full bg-[#030712] border border-[#3A5C35]/15 rounded-2xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-[#cf55fe] cursor-pointer transition-all"
+                    >
                       <option value="Water Security & Desalination Tech">Water Security & Desalination Tech</option>
                       <option value="Civic Healthcare & Point-of-Care Diagnostics">Civic Healthcare & Point-of-Care Diagnostics</option>
                       <option value="Clean Energy & Micro-Grid Automation">Clean Energy & Micro-Grid Automation</option>
@@ -213,17 +358,49 @@ export const Register: React.FC = () => {
               <div className="space-y-4 pt-3 border-t border-[#3A5C35]/10">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
-                    <label className="font-mono text-xs font-semibold text-[#4A6741] uppercase tracking-wider block">Company / Corporate Enterprise Name *</label>
-                    <input type="text" required value={organizationName} onChange={e => setOrganizationName(e.target.value)} placeholder="e.g. Apex Industrial Consortia" className="w-full bg-[#030712] border border-[#3A5C35]/15 rounded-2xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-[#cf55fe] transition-all" />
+                    <label htmlFor="registration-ind-org-name" className="font-mono text-xs font-semibold text-[#4A6741] uppercase tracking-wider block">
+                      Company / Corporate Enterprise Name *
+                    </label>
+                    <input
+                      id="registration-ind-org-name"
+                      name="organizationName"
+                      type="text"
+                      required
+                      autoComplete="organization"
+                      value={organizationName}
+                      onChange={(e) => setOrganizationName(e.target.value)}
+                      placeholder="e.g. Apex Industrial Consortia"
+                      className="w-full bg-[#030712] border border-[#3A5C35]/15 rounded-2xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-[#cf55fe] transition-all"
+                    />
                   </div>
                   <div className="space-y-1.5">
-                    <label className="font-mono text-xs font-semibold text-[#4A6741] uppercase tracking-wider block">Corporate Role / Title *</label>
-                    <input type="text" required value={designation} onChange={e => setDesignation(e.target.value)} placeholder="e.g. R&D Lead, Business Development" className="w-full bg-[#030712] border border-[#3A5C35]/15 rounded-2xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-[#cf55fe] transition-all" />
+                    <label htmlFor="registration-ind-designation" className="font-mono text-xs font-semibold text-[#4A6741] uppercase tracking-wider block">
+                      Corporate Role / Title *
+                    </label>
+                    <input
+                      id="registration-ind-designation"
+                      name="designation"
+                      type="text"
+                      required
+                      autoComplete="organization-title"
+                      value={designation}
+                      onChange={(e) => setDesignation(e.target.value)}
+                      placeholder="e.g. R&D Lead, Business Development"
+                      className="w-full bg-[#030712] border border-[#3A5C35]/15 rounded-2xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-[#cf55fe] transition-all"
+                    />
                   </div>
                 </div>
                 <div className="space-y-1.5">
-                  <label className="font-mono text-xs font-semibold text-[#4A6741] uppercase tracking-wider block">Industry Sector Focus *</label>
-                  <select value={sectorFocus} onChange={e => setSectorFocus(e.target.value)} className="w-full bg-[#030712] border border-[#3A5C35]/15 rounded-2xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-[#cf56fe] cursor-pointer transition-all">
+                  <label htmlFor="registration-ind-sector-focus" className="font-mono text-xs font-semibold text-[#4A6741] uppercase tracking-wider block">
+                    Industry Sector Focus *
+                  </label>
+                  <select
+                    id="registration-ind-sector-focus"
+                    name="sectorFocus"
+                    value={sectorFocus}
+                    onChange={(e) => setSectorFocus(e.target.value)}
+                    className="w-full bg-[#030712] border border-[#3A5C35]/15 rounded-2xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-[#cf56fe] cursor-pointer transition-all"
+                  >
                     <option value="Co-development & Industrial Tooling">Co-development & Industrial Tooling</option>
                     <option value="Advanced Manufacturing & Automation">Advanced Manufacturing & Automation</option>
                     <option value="Green Tech & Sustainable Materials">Green Tech & Sustainable Materials</option>
@@ -235,12 +412,36 @@ export const Register: React.FC = () => {
             {organizationType === 'citizen' && (
               <div className="space-y-4 pt-3 border-t border-[#3A5C35]/10">
                 <div className="space-y-1.5">
-                  <label className="font-mono text-xs font-semibold text-[#4A6741] uppercase tracking-wider block">Community / Organization Name *</label>
-                  <input type="text" required value={organizationName} onChange={e => setOrganizationName(e.target.value)} placeholder="e.g. River Watch NGO" className="w-full bg-[#030712] border border-[#3A5C35]/15 rounded-2xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-[#cf55fe] transition-all" />
+                  <label htmlFor="registration-cit-org-name" className="font-mono text-xs font-semibold text-[#4A6741] uppercase tracking-wider block">
+                    Community / Organization Name *
+                  </label>
+                  <input
+                    id="registration-cit-org-name"
+                    name="organizationName"
+                    type="text"
+                    required
+                    autoComplete="organization"
+                    value={organizationName}
+                    onChange={(e) => setOrganizationName(e.target.value)}
+                    placeholder="e.g. River Watch NGO"
+                    className="w-full bg-[#030712] border border-[#3A5C35]/15 rounded-2xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-[#cf55fe] transition-all"
+                  />
                 </div>
                 <div className="space-y-1.5">
-                  <label className="font-mono text-xs font-semibold text-[#4A6741] uppercase tracking-wider block">Your Role / Title *</label>
-                  <input type="text" required value={designation} onChange={e => setDesignation(e.target.value)} placeholder="e.g. Community Organizer" className="w-full bg-[#030712] border border-[#3A5C35]/15 rounded-2xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-[#cf55fe] transition-all" />
+                  <label htmlFor="registration-cit-designation" className="font-mono text-xs font-semibold text-[#4A6741] uppercase tracking-wider block">
+                    Your Role / Title *
+                  </label>
+                  <input
+                    id="registration-cit-designation"
+                    name="designation"
+                    type="text"
+                    required
+                    autoComplete="organization-title"
+                    value={designation}
+                    onChange={(e) => setDesignation(e.target.value)}
+                    placeholder="e.g. Community Organizer"
+                    className="w-full bg-[#030712] border border-[#3A5C35]/15 rounded-2xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-[#cf55fe] transition-all"
+                  />
                 </div>
               </div>
             )}
@@ -248,12 +449,36 @@ export const Register: React.FC = () => {
             {organizationType === 'admin' && (
               <div className="space-y-4 pt-3 border-t border-[#3A5C35]/10">
                 <div className="space-y-1.5">
-                  <label className="font-mono text-xs font-semibold text-[#4A6741] uppercase tracking-wider block">Agency / Ministry Name *</label>
-                  <input type="text" required value={organizationName} onChange={e => setOrganizationName(e.target.value)} placeholder="e.g. Ministry of Water Resources" className="w-full bg-[#030712] border border-[#3A5C35]/15 rounded-2xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-[#cf55fe] transition-all" />
+                  <label htmlFor="registration-adm-org-name" className="font-mono text-xs font-semibold text-[#4A6741] uppercase tracking-wider block">
+                    Agency / Ministry Name *
+                  </label>
+                  <input
+                    id="registration-adm-org-name"
+                    name="organizationName"
+                    type="text"
+                    required
+                    autoComplete="organization"
+                    value={organizationName}
+                    onChange={(e) => setOrganizationName(e.target.value)}
+                    placeholder="e.g. Ministry of Water Resources"
+                    className="w-full bg-[#030712] border border-[#3A5C35]/15 rounded-2xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-[#cf55fe] transition-all"
+                  />
                 </div>
                 <div className="space-y-1.5">
-                  <label className="font-mono text-xs font-semibold text-[#4A6741] uppercase tracking-wider block">Official Designation *</label>
-                  <input type="text" required value={designation} onChange={e => setDesignation(e.target.value)} placeholder="e.g. Director, Water Policy" className="w-full bg-[#030712] border border-[#3A5C35]/15 rounded-2xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-[#cf55fe] transition-all" />
+                  <label htmlFor="registration-adm-designation" className="font-mono text-xs font-semibold text-[#4A6741] uppercase tracking-wider block">
+                    Official Designation *
+                  </label>
+                  <input
+                    id="registration-adm-designation"
+                    name="designation"
+                    type="text"
+                    required
+                    autoComplete="organization-title"
+                    value={designation}
+                    onChange={(e) => setDesignation(e.target.value)}
+                    placeholder="e.g. Director, Water Policy"
+                    className="w-full bg-[#030712] border border-[#3A5C35]/15 rounded-2xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-[#cf55fe] transition-all"
+                  />
                 </div>
               </div>
             )}

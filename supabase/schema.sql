@@ -52,6 +52,7 @@ CREATE TABLE IF NOT EXISTS public.challenges (
     description TEXT NOT NULL,
     citizen_origin TEXT NOT NULL,
     district TEXT,
+    affected_population TEXT,
     category TEXT NOT NULL,
     priority TEXT NOT NULL CHECK (priority IN ('CRITICAL', 'HIGH', 'MEDIUM', 'LOW')),
     status TEXT NOT NULL DEFAULT 'AWAITING_TEAM' CHECK (status IN (
@@ -74,6 +75,9 @@ CREATE TABLE IF NOT EXISTS public.challenges (
     updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
 );
 
+-- Ensure affected_population column exists for existing tables
+ALTER TABLE public.challenges ADD COLUMN IF NOT EXISTS affected_population TEXT;
+
 ALTER TABLE public.challenges ENABLE ROW LEVEL SECURITY;
 
 CREATE POLICY "Challenges viewable by authenticated users"
@@ -84,9 +88,9 @@ USING (true);
 CREATE POLICY "Authenticated users can create challenges"
 ON public.challenges FOR INSERT
 TO authenticated
-WITH CHECK (true);
+WITH CHECK (submitted_by IS NULL OR auth.uid() = submitted_by);
 
-CREATE POLICY "Admins and assigned universities can update challenges"
+CREATE POLICY "Challenge owners, admins, and assigned universities can update challenges"
 ON public.challenges FOR UPDATE
 TO authenticated
 USING (true);

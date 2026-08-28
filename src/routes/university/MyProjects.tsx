@@ -57,8 +57,8 @@ export const MyProjects: React.FC = () => {
                 Academic Translation Pipeline • {institutionDisplay} ({departmentDisplay})
               </span>
             </div>
-            <h2 className="font-sans text-3xl sm:text-4xl text-white font-extrabold tracking-tight">
-              Active Research <span className="finanex-gradient-text">Projects</span>
+            <h2 className="font-sans text-3xl sm:text-4xl text-[#1A2614] font-extrabold tracking-tight">
+              Active Research <span className="text-[#8A5A00]">Projects</span>
             </h2>
             <p className="font-sans text-[#2C3B28] text-sm max-w-2xl leading-relaxed">
               Track multi-disciplinary research initiatives across statutory translation milestones from initial teaming to municipal piloting.
@@ -85,78 +85,80 @@ export const MyProjects: React.FC = () => {
       )}
 
       {/* Kanban Board */}
-      <div className="grid grid-cols-1 md:grid-cols-5 gap-4 overflow-x-auto min-w-[950px] pb-4">
-        {COLUMNS.map((col) => {
-          const colProjects = filteredProjects.filter((p) => p.kanbanStage === col.id);
+      <div className="w-full overflow-x-auto pb-4">
+        <div className="grid min-w-[950px] grid-cols-5 gap-4">
+          {COLUMNS.map((col) => {
+            const colProjects = filteredProjects.filter((p) => p.kanbanStage === col.id);
 
-          return (
-            <div
-              key={col.id}
-              className="rounded-3xl bg-[#0B1120]/70 backdrop-blur-xl border border-[rgba(58,92,53,0.15)] flex flex-col min-h-[580px] shadow-[0_2px_12px_rgba(45,74,45,0.08)]"
-            >
-              {/* Column Header */}
-              <div className="p-4 border-b border-[rgba(58,92,53,0.15)] flex items-center justify-between">
-                <span className="font-mono text-xs font-bold text-white uppercase tracking-wider">
-                  {col.label}
-                </span>
-                <StatusStamp
-                  label={String(colProjects.length)}
-                  variant={col.countBadgeVariant}
-                  size="sm"
-                />
-              </div>
+            return (
+              <div
+                key={col.id}
+                className="rounded-3xl bg-[#0B1120]/70 backdrop-blur-xl border border-[rgba(58,92,53,0.15)] flex flex-col min-h-[580px] shadow-[0_2px_12px_rgba(45,74,45,0.08)]"
+              >
+                {/* Column Header */}
+                <div className="p-4 border-b border-[rgba(58,92,53,0.15)] flex items-center justify-between">
+                  <span className="font-mono text-xs font-bold text-white uppercase tracking-wider">
+                    {col.label}
+                  </span>
+                  <StatusStamp
+                    label={String(colProjects.length)}
+                    variant={col.countBadgeVariant}
+                    size="sm"
+                  />
+                </div>
 
-              {/* Column Cards */}
-              <div className="p-3 space-y-3 flex-1">
-                {colProjects.length === 0 ? (
-                  <div className="p-6 text-center text-xs text-[#6B7B5E] font-mono border border-dashed border-[rgba(58,92,53,0.15)] rounded-2xl">
-                    No active dossiers
-                  </div>
-                ) : (
-                  colProjects.map((project) => (
-                    <div
-                      key={project.id}
-                      onClick={() => navigate('/university/project-detail')}
-                      className="p-4 rounded-2xl bg-[#030712]/80 border border-[rgba(58,92,53,0.15)] hover:border-[#cf55fe]/50 cursor-pointer transition-all duration-300 space-y-2.5 group hover:-translate-y-0.5 hover:shadow-[0_10px_20px_rgba(0,0,0,0.5)]"
-                    >
-                      <div className="flex justify-between items-start">
-                        <span className="font-mono text-[11px] font-bold text-[#43aeff]">
-                          {project.trackingId}
-                        </span>
-                        <StatusStamp
-                          label={project.category.split('&')[0].trim()}
-                          variant="neutral"
-                          size="sm"
-                        />
-                      </div>
-
-                      <h4 className="font-sans font-bold text-xs text-white group-hover:text-[#cf55fe] line-clamp-2 leading-snug transition-colors">
-                        {project.title}
-                      </h4>
-
-                      <div className="text-[11px] font-sans text-[#6B7B5E] space-y-0.5">
-                        <p>PI: <strong className="text-[#1A2614]">{project.leadPI || user?.name}</strong></p>
-                        <p className="truncate">Org: {project.leadInstitution || institutionDisplay}</p>
-                      </div>
-
-                      {/* Advance Stage Button */}
-                      {col.id !== 'PILOTED' && (
-                        <div className="pt-2 border-t border-[rgba(58,92,53,0.1)] flex justify-end">
-                          <button
-                            onClick={(e) => handleAdvanceStage(project.id, e)}
-                            className="finanex-button-secondary font-mono text-[10px] py-1 px-2.5 uppercase tracking-wider cursor-pointer"
-                          >
-                            Advance →
-                          </button>
-                        </div>
-                      )}
+                {/* Column Cards */}
+                <div className="p-3 space-y-3 flex-1">
+                  {colProjects.length === 0 ? (
+                    <div className="p-6 text-center text-xs text-[#6B7B5E] font-mono border border-dashed border-[rgba(58,92,53,0.15)] rounded-2xl">
+                      No active dossiers
                     </div>
-                  ))
-                )}
+                  ) : (
+                    colProjects.map((project) => (
+                      <div
+                        key={project.id}
+                        onClick={() => navigate(`/university/project-detail?projectId=${encodeURIComponent(project.id)}`)}
+                        className="p-4 rounded-2xl bg-[#030712]/80 border border-[rgba(58,92,53,0.15)] hover:border-[#cf55fe]/50 cursor-pointer transition-all duration-300 space-y-2.5 group hover:-translate-y-0.5 hover:shadow-[0_10px_20px_rgba(0,0,0,0.5)]"
+                      >
+                        <div className="flex justify-between items-start">
+                          <span className="font-mono text-[11px] font-bold text-[#43aeff]">
+                            {project.trackingId}
+                          </span>
+                          <StatusStamp
+                            label={project.category.split('&')[0].trim()}
+                            variant="neutral"
+                            size="sm"
+                          />
+                        </div>
+
+                        <h4 className="font-sans font-bold text-xs text-white group-hover:text-[#cf55fe] line-clamp-2 leading-snug transition-colors">
+                          {project.title}
+                        </h4>
+
+                        <div className="text-[11px] font-sans text-[#6B7B5E] space-y-0.5">
+                          <p>PI: <strong className="text-[#1A2614]">{project.leadPI || user?.name}</strong></p>
+                          <p className="truncate">Org: {project.leadInstitution || institutionDisplay}</p>
+                        </div>
+
+                        {/* Advance Stage Button */}
+                        {col.id !== 'PILOTED' && (
+                          <div className="pt-2 border-t border-[rgba(58,92,53,0.1)] flex justify-end">
+                            <button
+                              onClick={(e) => handleAdvanceStage(project.id, e)}
+                              className="finanex-button-secondary font-mono text-[10px] py-1 px-2.5 uppercase tracking-wider cursor-pointer"
+                            >
+                              Advance →
+                            </button>
+                          </div>
+                        )}
+                      </div>
+                    ))
+                  )}
+                </div>
               </div>
-            </div>
-          );
-        })}
+            );
+          })}
+        </div>
       </div>
     </div>
   );

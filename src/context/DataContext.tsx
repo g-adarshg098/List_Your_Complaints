@@ -26,14 +26,16 @@ interface DataContextType {
       priority: Challenge['priority'];
       citizenOrigin: string;
       district?: string;
+      affectedPopulation?: string;
       desiredOutcome?: string;
+      submittedBy?: string;
       proofAttachment?: Challenge['proofAttachment'];
     }
   ) => Challenge;
   formTeam: (challengeId: string, leadPI: string, teamMembers: string[]) => void;
   routeChallenge: (challengeId: string, universityName: string, department?: string) => void;
   advanceProjectStage: (projectId: string) => void;
-  toggleMilestone: (projectId: string, milestoneId: string) => void;
+  toggleMilestone: (projectId: string, milestoneId: string) => Promise<boolean>;
   addDeliverable: (projectId: string, deliverable: Omit<Deliverable, 'id' | 'date'>) => void;
   submitLOI: (
     opportunityId: string,
@@ -42,6 +44,7 @@ interface DataContextType {
     budgetCommitted: string,
     note?: string
   ) => void;
+  addChallengeNote: (challengeId: string, note: string) => Promise<boolean>;
   resetAllData: () => void;
 }
 
@@ -153,7 +156,9 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
     priority: Challenge['priority'];
     citizenOrigin: string;
     district?: string;
+    affectedPopulation?: string;
     desiredOutcome?: string;
+    submittedBy?: string;
     proofAttachment?: Challenge['proofAttachment'];
   }): Challenge => {
     const nextSeq = challenges.length + 8950;
@@ -164,6 +169,10 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
       title: data.title,
       description: data.description,
       citizenOrigin: data.citizenOrigin,
+      district: data.district,
+      affectedPopulation: data.affectedPopulation,
+      desiredOutcome: data.desiredOutcome,
+      submittedBy: data.submittedBy,
       category: data.category,
       priority: data.priority,
       status: 'AWAITING_TEAM',
@@ -206,6 +215,14 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
         return c;
       })
     );
+
+    // Persist challenge update to Supabase
+    supabaseService.updateChallenge(challengeId, {
+      status: 'TEAM_FORMED',
+      lifecycleStage: 'university',
+      leadPI,
+      teamMembers,
+    });
 
     // If challenge found, also create an active project record in the Project Kanban
     if (targetedChallenge) {
@@ -260,6 +277,9 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
         patents: [],
       };
 
+      // Persist new project to Supabase
+      supabaseService.createUniversityProject(newProject);
+
       setProjects((prev) => [newProject, ...prev]);
     }
   };
@@ -278,6 +298,14 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
           : c
       )
     );
+
+    // Persist routing dispatch to Supabase
+    supabaseService.updateChallenge(challengeId, {
+      assignedUniversity: universityName,
+      matchedDepartment: department,
+      lifecycleStage: 'university',
+      status: 'AWAITING_TEAM',
+    });
   };
 
   const advanceProjectStage = (projectId: string) => {
@@ -294,11 +322,16 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
           const currentIndex = stages.indexOf(p.kanbanStage);
           if (currentIndex < stages.length - 1) {
             const nextStage = stages[currentIndex + 1];
+            const nextLifecycleStage: ProjectDetailData['lifecycleStage'] =
+              nextStage === 'APPROVED' || nextStage === 'PILOTED' ? 'impact' : 'industry';
+
+            // Persist stage transition to Supabase
+            supabaseService.updateProjectStage(projectId, nextStage, nextLifecycleStage);
+
             return {
               ...p,
               kanbanStage: nextStage,
-              lifecycleStage:
-                nextStage === 'APPROVED' || nextStage === 'PILOTED' ? 'impact' : 'industry',
+              lifecycleStage: nextLifecycleStage,
             };
           }
         }
@@ -307,34 +340,53 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
     );
   };
 
-  const toggleMilestone = (projectId: string, milestoneId: string) => {
+  const toggleMilestone = async (projectId: string, milestoneId: string): Promise<boolean> => {
+    let nextCompletedState = true;
+    const currentProject = projects.find((p) => p.id === projectId || p.trackingId === projectId);
+    if (currentProject) {
+      const currentMilestone = currentProject.milestones.find((m) => m.id === milestoneId);
+      if (currentMilestone) {
+        nextCompletedState = !currentMilestone.completed;
+      }
+    }
+
+    // Persist to Supabase
+    const success = await supabaseService.updateMilestone(milestoneId, nextCompletedState);
+
+    // Update local state
     setProjects((prev) =>
       prev.map((p) => {
-        if (p.id === projectId) {
+        if (p.id === projectId || p.trackingId === projectId) {
           return {
             ...p,
             milestones: p.milestones.map((m) =>
-              m.id === milestoneId ? { ...m, completed: !m.completed } : m
+              m.id === milestoneId ? { ...m, completed: nextCompletedState } : m
             ),
           };
         }
         return p;
       })
     );
+
+    return success;
   };
 
   const addDeliverable = (
     projectId: string,
     deliverable: Omit<Deliverable, 'id' | 'date'>
   ) => {
+    const newDel: Deliverable = {
+      ...deliverable,
+      id: `del-${Date.now()}`,
+      date: new Date().toISOString().split('T')[0],
+    };
+
+    // Persist deliverable to Supabase
+    supabaseService.createDeliverable(projectId, newDel);
+
     setProjects((prev) =>
       prev.map((p) => {
         if (p.id === projectId) {
-          const newDel: Deliverable = {
-            ...deliverable,
-            id: `del-${Date.now()}`,
-            date: new Date().toISOString().split('T')[0],
-          };
           return {
             ...p,
             deliverables: [newDel, ...p.deliverables],
@@ -380,7 +432,28 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
       status: 'ACTIVE',
     };
 
+    // Persist collaboration to Supabase
+    supabaseService.createCollaboration(newCollab);
+
     setCollaborations((prev) => [newCollab, ...prev]);
+  };
+
+  const addChallengeNote = async (challengeId: string, note: string): Promise<boolean> => {
+    const success = await supabaseService.addChallengeNote(challengeId, note);
+    setChallenges((prev) =>
+      prev.map((c) => {
+        if (c.id === challengeId || c.trackingNumber === challengeId) {
+          const notes = c.citizenNotes || [];
+          return {
+            ...c,
+            citizenNotes: [...notes, note],
+            description: `${c.description}\n\n[Citizen Note ${new Date().toLocaleDateString()}]: ${note}`,
+          };
+        }
+        return c;
+      })
+    );
+    return success;
   };
 
   const resetAllData = () => {
@@ -408,6 +481,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
         toggleMilestone,
         addDeliverable,
         submitLOI,
+        addChallengeNote,
         resetAllData,
       }}
     >

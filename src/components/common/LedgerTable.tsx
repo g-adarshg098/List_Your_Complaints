@@ -106,7 +106,7 @@ export function LedgerTable<T>({
                       return (
                         <td
                           key={colIdx}
-                          className={`px-5 py-4 font-sans text-sm ${col.className || ''}`}
+                          className={`px-5 py-4 font-sans text-sm min-w-0 break-words overflow-hidden ${col.className || ''}`}
                           style={{
                             color: '#2C3B28',
                             borderRight: colIdx < columns.length - 1 ? '1px solid rgba(58,92,53,0.08)' : 'none',

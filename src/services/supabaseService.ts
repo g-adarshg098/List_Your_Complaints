@@ -13,6 +13,23 @@ export const supabaseService = {
   // ============================================================================
   // 1. AUTHENTICATION & USER PROFILES
   // ============================================================================
+  async signUpUser(email: string, password: string, metadata: Record<string, any>): Promise<{ user: any; error: any }> {
+    if (!isSupabaseConfigured) return { user: null, error: null };
+    try {
+      const { data, error } = await supabase.auth.signUp({
+        email,
+        password,
+        options: {
+          data: metadata,
+        },
+      });
+      return { user: data?.user || null, error };
+    } catch (e) {
+      console.warn('Supabase signUpUser error:', e);
+      return { user: null, error: e };
+    }
+  },
+
   async getProfile(userId: string): Promise<User | null> {
     if (!isSupabaseConfigured) return null;
 
@@ -106,6 +123,10 @@ export const supabaseService = {
           title: c.title,
           description: c.description,
           citizenOrigin: c.citizen_origin,
+          district: c.district,
+          affectedPopulation: c.affected_population,
+          desiredOutcome: c.desired_outcome,
+          submittedBy: c.submitted_by,
           category: c.category,
           priority: c.priority,
           status: c.status,
@@ -138,6 +159,10 @@ export const supabaseService = {
           title: challenge.title,
           description: challenge.description,
           citizen_origin: challenge.citizenOrigin,
+          district: challenge.district,
+          affected_population: challenge.affectedPopulation,
+          desired_outcome: challenge.desiredOutcome,
+          submitted_by: challenge.submittedBy,
           category: challenge.category,
           priority: challenge.priority,
           status: challenge.status,
@@ -170,27 +195,40 @@ export const supabaseService = {
     }
   },
 
-  async uploadCitizenProofFile(file: File, challengeTrackingNum: string): Promise<string | null> {
-    if (!isSupabaseConfigured) return null;
+  async updateChallenge(
+    challengeIdOrTracking: string,
+    updates: Partial<{
+      status: Challenge['status'];
+      lifecycleStage: Challenge['lifecycleStage'];
+      assignedUniversity: string;
+      matchedDepartment: string;
+      leadPI: string;
+      teamMembers: string[];
+    }>
+  ): Promise<boolean> {
+    if (!isSupabaseConfigured) return false;
 
     try {
-      const fileExt = file.name.split('.').pop();
-      const filePath = `challenges/${challengeTrackingNum}/${Date.now()}.${fileExt}`;
+      const payload: Record<string, any> = {
+        updated_at: new Date().toISOString(),
+      };
+      if (updates.status !== undefined) payload.status = updates.status;
+      if (updates.lifecycleStage !== undefined) payload.lifecycle_stage = updates.lifecycleStage;
+      if (updates.assignedUniversity !== undefined) payload.assigned_university = updates.assignedUniversity;
+      if (updates.matchedDepartment !== undefined) payload.matched_department = updates.matchedDepartment;
+      if (updates.leadPI !== undefined) payload.lead_pi = updates.leadPI;
+      if (updates.teamMembers !== undefined) payload.team_members = updates.teamMembers;
 
-      const { error: uploadError } = await supabase.storage
-        .from(STORAGE_BUCKETS.CITIZEN_PROOFS)
-        .upload(filePath, file);
+      const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(challengeIdOrTracking);
+      const query = supabase.from('challenges').update(payload);
+      const { error } = isUuid
+        ? await query.eq('id', challengeIdOrTracking)
+        : await query.eq('tracking_number', challengeIdOrTracking);
 
-      if (uploadError) return null;
-
-      const { data } = supabase.storage
-        .from(STORAGE_BUCKETS.CITIZEN_PROOFS)
-        .getPublicUrl(filePath);
-
-      return data.publicUrl;
+      return !error;
     } catch (e) {
-      console.warn('Upload citizen proof error:', e);
-      return null;
+      console.warn('Supabase updateChallenge error:', e);
+      return false;
     }
   },
 
@@ -267,12 +305,184 @@ export const supabaseService = {
     }
   },
 
+  async createUniversityProject(project: ProjectDetailData): Promise<boolean> {
+    if (!isSupabaseConfigured) return false;
+
+    try {
+      const { data, error } = await supabase
+        .from('university_projects')
+        .insert({
+          tracking_id: project.trackingId,
+          title: project.title,
+          abstract: project.abstract,
+          category: project.category,
+          lead_institution: project.leadInstitution,
+          lead_pi: project.leadPI,
+          budget_allocated: project.budgetAllocated,
+          lifecycle_stage: project.lifecycleStage,
+          kanban_stage: project.kanbanStage,
+        })
+        .select()
+        .single();
+
+      if (error || !data) return false;
+
+      // Insert initial milestones if present
+      if (project.milestones && project.milestones.length > 0) {
+        await supabase.from('project_milestones').insert(
+          project.milestones.map((m) => ({
+            project_id: data.id,
+            title: m.title,
+            description: m.description,
+            due_date: m.dueDate,
+            completed: m.completed,
+            verified_by: m.verifiedBy,
+          }))
+        );
+      }
+
+      // Insert initial deliverables if present
+      if (project.deliverables && project.deliverables.length > 0) {
+        await supabase.from('project_deliverables').insert(
+          project.deliverables.map((d) => ({
+            project_id: data.id,
+            code: d.code,
+            title: d.title,
+            type: d.type,
+            file_size: d.fileSize || '1.8 MB',
+            status: d.status,
+            filing_date: d.date,
+          }))
+        );
+      }
+
+      return true;
+    } catch (e) {
+      console.warn('Supabase createUniversityProject error:', e);
+      return false;
+    }
+  },
+
+  async updateProjectStage(
+    projectIdOrTracking: string,
+    kanbanStage: string,
+    lifecycleStage: string
+  ): Promise<boolean> {
+    if (!isSupabaseConfigured) return false;
+
+    try {
+      const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(projectIdOrTracking);
+      const query = supabase.from('university_projects').update({
+        kanban_stage: kanbanStage,
+        lifecycle_stage: lifecycleStage,
+        updated_at: new Date().toISOString(),
+      });
+      const { error } = isUuid
+        ? await query.eq('id', projectIdOrTracking)
+        : await query.eq('tracking_id', projectIdOrTracking);
+
+      return !error;
+    } catch (e) {
+      console.warn('Supabase updateProjectStage error:', e);
+      return false;
+    }
+  },
+
+  async updateMilestone(milestoneId: string, completed: boolean): Promise<boolean> {
+    if (!isSupabaseConfigured) return false;
+
+    try {
+      const { error } = await supabase
+        .from('project_milestones')
+        .update({
+          completed,
+          updated_at: new Date().toISOString(),
+        })
+        .eq('id', milestoneId);
+
+      return !error;
+    } catch (e) {
+      console.warn('Supabase updateMilestone error:', e);
+      return false;
+    }
+  },
+
+  async createDeliverable(
+    projectIdOrTracking: string,
+    deliverable: Omit<Deliverable, 'id' | 'date'> & { date?: string }
+  ): Promise<boolean> {
+    if (!isSupabaseConfigured) return false;
+
+    try {
+      const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(projectIdOrTracking);
+      let projectId = projectIdOrTracking;
+
+      if (!isUuid) {
+        const { data } = await supabase
+          .from('university_projects')
+          .select('id')
+          .eq('tracking_id', projectIdOrTracking)
+          .single();
+        if (data) projectId = data.id;
+      }
+
+      const { error } = await supabase.from('project_deliverables').insert({
+        project_id: projectId,
+        code: deliverable.code,
+        title: deliverable.title,
+        type: deliverable.type,
+        file_size: deliverable.fileSize || '2.4 MB',
+        status: deliverable.status,
+        filing_date: deliverable.date || new Date().toISOString().split('T')[0],
+      });
+
+      return !error;
+    } catch (e) {
+      console.warn('Supabase createDeliverable error:', e);
+      return false;
+    }
+  },
+
+  async uploadCitizenProofFile(
+    file: File,
+    trackingNumber: string
+  ): Promise<{ success: boolean; url?: string; storagePath?: string; error?: string }> {
+    if (!isSupabaseConfigured) {
+      return { success: false, error: 'Supabase storage is not configured.' };
+    }
+
+    try {
+      const fileExt = file.name.split('.').pop();
+      const filePath = `proofs/${trackingNumber}/${Date.now()}.${fileExt}`;
+
+      const { error: uploadError } = await supabase.storage
+        .from(STORAGE_BUCKETS.CITIZEN_PROOFS)
+        .upload(filePath, file);
+
+      if (uploadError) {
+        return { success: false, error: `Proof upload failed: ${uploadError.message}` };
+      }
+
+      const { data } = supabase.storage
+        .from(STORAGE_BUCKETS.CITIZEN_PROOFS)
+        .getPublicUrl(filePath);
+
+      return {
+        success: true,
+        url: data.publicUrl,
+        storagePath: filePath,
+      };
+    } catch (e: any) {
+      return { success: false, error: e?.message || 'Storage network failure during upload.' };
+    }
+  },
+
   async uploadUniversityDeliverable(
     file: File,
     projectTrackingId: string,
     deliverableMeta: Omit<Deliverable, 'id' | 'date'>
-  ): Promise<boolean> {
-    if (!isSupabaseConfigured) return false;
+  ): Promise<{ success: boolean; error?: string }> {
+    if (!isSupabaseConfigured) return { success: false, error: 'Supabase not configured' };
 
     try {
       const fileExt = file.name.split('.').pop();
@@ -282,13 +492,15 @@ export const supabaseService = {
         .from(STORAGE_BUCKETS.UNIVERSITY_DOCS)
         .upload(filePath, file);
 
-      if (uploadError) return false;
+      if (uploadError) {
+        return { success: false, error: `Deliverable upload failed: ${uploadError.message}` };
+      }
 
       const { data } = supabase.storage
         .from(STORAGE_BUCKETS.UNIVERSITY_DOCS)
         .getPublicUrl(filePath);
 
-      await supabase.from('project_deliverables').insert({
+      const { error: dbError } = await supabase.from('project_deliverables').insert({
         code: deliverableMeta.code,
         title: deliverableMeta.title,
         type: deliverableMeta.type,
@@ -298,10 +510,14 @@ export const supabaseService = {
         status: deliverableMeta.status,
       });
 
-      return true;
-    } catch (e) {
+      if (dbError) {
+        return { success: false, error: `Database insert failed: ${dbError.message}` };
+      }
+
+      return { success: true };
+    } catch (e: any) {
       console.warn('Upload deliverable error:', e);
-      return false;
+      return { success: false, error: e?.message || 'Upload operation failed' };
     }
   },
 
@@ -371,6 +587,30 @@ export const supabaseService = {
     }
   },
 
+  async createCollaboration(collab: IndustryCollaboration): Promise<boolean> {
+    if (!isSupabaseConfigured) return false;
+
+    try {
+      const { error } = await supabase.from('industry_collaborations').insert({
+        tracking_code: collab.code,
+        title: collab.title,
+        partner_name: collab.corporateLiaison,
+        lead_pi: collab.leadAcademicPI,
+        institution: collab.universityPartner,
+        alliance_type: collab.partnershipStage,
+        mou_signed_date: collab.nextMilestoneDate,
+        statutory_milestone: collab.nextMilestone,
+        co_investment_amount: collab.budgetCommitted,
+        status: collab.status,
+      });
+
+      return !error;
+    } catch (e) {
+      console.warn('Supabase createCollaboration error:', e);
+      return false;
+    }
+  },
+
   async submitIndustryQuoteAndLOI(quote: {
     opportunityId: string;
     companyName: string;
@@ -397,6 +637,37 @@ export const supabaseService = {
       return !error;
     } catch (e) {
       console.warn('Submit industry quote error:', e);
+      return false;
+    }
+  },
+
+  async addChallengeNote(challengeId: string, note: string): Promise<boolean> {
+    if (!isSupabaseConfigured) return false;
+
+    try {
+      const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(challengeId);
+      // Fetch current challenge to append to notes
+      const fetchQuery = supabase.from('challenges').select('description');
+      const { data: challenge } = isUuid
+        ? await fetchQuery.eq('id', challengeId).single()
+        : await fetchQuery.eq('tracking_number', challengeId).single();
+
+      const updatedDesc = challenge
+        ? `${challenge.description}\n\n[Citizen Note ${new Date().toLocaleDateString()}]: ${note}`
+        : note;
+
+      const updateQuery = supabase.from('challenges').update({
+        description: updatedDesc,
+        updated_at: new Date().toISOString(),
+      });
+
+      const { error } = isUuid
+        ? await updateQuery.eq('id', challengeId)
+        : await updateQuery.eq('tracking_number', challengeId);
+
+      return !error;
+    } catch (e) {
+      console.warn('Supabase addChallengeNote error:', e);
       return false;
     }
   },

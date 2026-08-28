@@ -24,8 +24,19 @@ export const AssignedChallenges: React.FC = () => {
   const categories = ['ALL', 'Water & Agriculture', 'Civic Healthcare', 'Urban Ecology', 'Clean Energy & Food', 'Energy Infrastructure'];
   const priorities = ['ALL', 'CRITICAL', 'HIGH', 'MEDIUM'];
 
+  const userOrg = (user?.organizationName || user?.institution || '').toLowerCase();
+
+  // Scope base challenges to university's institution (unless admin)
+  const scopedChallenges = user?.role === 'admin' || !userOrg
+    ? challenges
+    : challenges.filter((c) => {
+        if (!c.assignedUniversity) return false;
+        const assigned = c.assignedUniversity.toLowerCase();
+        return assigned.includes(userOrg) || userOrg.includes(assigned);
+      });
+
   // Filter challenges
-  const filtered = challenges.filter((c) => {
+  const filtered = scopedChallenges.filter((c) => {
     const matchesSearch =
       c.title.toLowerCase().includes(search.toLowerCase()) ||
       c.trackingNumber.toLowerCase().includes(search.toLowerCase()) ||
@@ -64,7 +75,7 @@ export const AssignedChallenges: React.FC = () => {
     {
       header: 'Protocol / Title',
       accessor: (item) => (
-        <div className="space-y-1">
+        <div className="min-w-0 max-w-full space-y-1 overflow-hidden">
           <div className="flex items-center gap-2">
             <span className="font-mono text-xs font-bold text-[#43aeff]">
               {item.trackingNumber}
@@ -73,10 +84,14 @@ export const AssignedChallenges: React.FC = () => {
               • {item.routingDate}
             </span>
           </div>
-          <p className="font-bold text-white hover:text-[#cf55fe] transition-colors cursor-pointer" onClick={() => handleViewBriefClick(item)}>
+          <p
+            className="min-w-0 truncate font-bold text-[#1A2614] hover:text-[#4A6741] transition-colors cursor-pointer"
+            onClick={() => handleViewBriefClick(item)}
+            title={item.title}
+          >
             {item.title}
           </p>
-          <p className="text-xs text-[#6B7B5E] truncate max-w-md">
+          <p className="min-w-0 break-words text-xs text-[#6B7B5E]">
             Origin: {item.citizenOrigin}
           </p>
         </div>
@@ -160,8 +175,8 @@ export const AssignedChallenges: React.FC = () => {
               Statutory Challenge Dispatch • {institutionDisplay} ({departmentDisplay})
             </span>
           </div>
-          <h2 className="font-sans text-3xl sm:text-4xl text-white font-extrabold tracking-tight">
-            Assigned Challenges <span className="finanex-gradient-text">Ledger</span>
+          <h2 className="font-sans text-3xl sm:text-4xl text-[#1A2614] font-extrabold tracking-tight">
+            Assigned Challenges <span className="text-[#8A5A00]">Ledger</span>
           </h2>
           <p className="font-sans text-[#2C3B28] text-sm max-w-2xl leading-relaxed">
             Official statutory registry of societal problems routed by the National Directorate to your accredited research faculty.
@@ -223,7 +238,7 @@ export const AssignedChallenges: React.FC = () => {
           </select>
 
           <span className="font-mono text-xs text-[#6B7B5E] ml-2">
-            Showing <strong className="text-white">{filtered.length}</strong> of {challenges.length}
+            Showing <strong className="text-white">{filtered.length}</strong> of {scopedChallenges.length}
           </span>
         </div>
       </div>

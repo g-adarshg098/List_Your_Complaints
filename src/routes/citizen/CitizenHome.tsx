@@ -11,16 +11,23 @@ import { ProblemProofAttachment } from '../../types';
 export const CitizenHome: React.FC = () => {
   const navigate = useNavigate();
   const { user } = useAuth();
-  const { challenges } = useData();
+  const { challenges, addChallengeNote } = useData();
 
   const [viewingProof, setViewingProof] = useState<ProblemProofAttachment | null>(null);
+  const [noteChallenge, setNoteChallenge] = useState<typeof challenges[0] | null>(null);
+  const [citizenNoteText, setCitizenNoteText] = useState('');
+  const [isSavingNote, setIsSavingNote] = useState(false);
+  const [noteToast, setNoteToast] = useState('');
 
-  const userFilings = challenges.filter(
-    (c) =>
-      c.citizenOrigin.toLowerCase().includes((user?.organizationName || '').toLowerCase()) ||
-      c.citizenOrigin.toLowerCase().includes((user?.name || '').toLowerCase())
-  );
-  const displayedFilings = userFilings.length > 0 ? userFilings : challenges.slice(0, 4);
+  const orgName = (user?.organizationName || '').toLowerCase().trim();
+  const userName = (user?.name || '').toLowerCase().trim();
+
+  const displayedFilings = challenges.filter((c) => {
+    const origin = c.citizenOrigin.toLowerCase();
+    const matchesOrg = orgName.length > 0 && origin.includes(orgName);
+    const matchesUser = userName.length > 0 && origin.includes(userName);
+    return matchesOrg || matchesUser;
+  });
 
   const universityAssignedCount = displayedFilings.filter(
     (c) => c.lifecycleStage === 'university' || c.status === 'TEAM_FORMED' || c.status === 'IN_PROGRESS'
@@ -30,11 +37,15 @@ export const CitizenHome: React.FC = () => {
     (c) => c.lifecycleStage === 'industry' || c.lifecycleStage === 'impact'
   ).length;
 
+  const resolvedCivicCount = displayedFilings.filter(
+    (c) => c.status === 'COMPLETED' || c.lifecycleStage === 'impact'
+  ).length;
+
   const stats = [
     { index: '01', label: 'My Submitted Filings',    value: displayedFilings.length, subtext: 'In active pipeline',       variant: 'primary'   as const },
-    { index: '02', label: 'University Investigations',value: universityAssignedCount || 2, subtext: 'Research squads assigned', variant: 'secondary' as const },
-    { index: '03', label: 'Field Pilot Trials',       value: industryOrImpactCount || 1,  subtext: 'Industry co-development',  variant: 'tertiary'  as const },
-    { index: '04', label: 'Resolved Civic Impacts',   value: 4,                           subtext: 'Deployed in community',    variant: 'amber'     as const },
+    { index: '02', label: 'University Investigations',value: universityAssignedCount, subtext: 'Research squads assigned', variant: 'secondary' as const },
+    { index: '03', label: 'Field Pilot Trials',       value: industryOrImpactCount,  subtext: 'Industry co-development',  variant: 'tertiary'  as const },
+    { index: '04', label: 'Resolved Civic Impacts',   value: resolvedCivicCount,     subtext: 'Deployed in community',    variant: 'amber'     as const },
   ];
 
   const civicBody = user?.organizationName || 'Civil Society Forum';
@@ -78,6 +89,15 @@ export const CitizenHome: React.FC = () => {
           </button>
         </div>
       </div>
+          {noteToast && (
+        <div className="p-4 rounded-2xl bg-[#10b981]/15 border border-[#10b981]/40 text-[#10b981] font-mono text-xs flex items-center justify-between shadow-[0_0_20px_rgba(16,185,129,0.2)]">
+          <span className="flex items-center gap-2">
+            <span className="material-symbols-outlined text-base">check_circle</span>
+            {noteToast}
+          </span>
+          <button onClick={() => setNoteToast('')} className="text-[#1A2614] hover:opacity-75">✕</button>
+        </div>
+      )}
 
       {/* ── Stat Cards ── */}
       <StatCardRow stats={stats} columns={4} />
@@ -107,95 +127,94 @@ export const CitizenHome: React.FC = () => {
 
         {/* Challenge cards */}
         <div className="space-y-4">
-          {displayedFilings.map((c, idx) => (
+          {displayedFilings.length === 0 ? (
             <div
-              key={c.id}
-              className="group rounded-2xl p-6 space-y-5 transition-all duration-300 hover:-translate-y-0.5 animate-slide-up"
-              style={{
-                animationDelay: `${idx * 60}ms`,
-                background: '#FAFAF8',
-                border: '1px solid rgba(58,92,53,0.15)',
-                boxShadow: '0 2px 12px rgba(45,74,45,0.06)',
-              }}
-              onMouseEnter={e => { (e.currentTarget as HTMLDivElement).style.boxShadow = '0 8px 28px rgba(45,74,45,0.12)'; (e.currentTarget as HTMLDivElement).style.borderColor = 'rgba(74,103,65,0.35)'; }}
-              onMouseLeave={e => { (e.currentTarget as HTMLDivElement).style.boxShadow = '0 2px 12px rgba(45,74,45,0.06)'; (e.currentTarget as HTMLDivElement).style.borderColor = 'rgba(58,92,53,0.15)'; }}
+              className="rounded-2xl p-10 text-center space-y-4"
+              style={{ background: '#FAFAF8', border: '1px dashed rgba(58,92,53,0.25)' }}
             >
+              <div className="w-12 h-12 rounded-full mx-auto flex items-center justify-center" style={{ background: 'rgba(74,103,65,0.1)', color: '#4A6741' }}>
+                <span className="material-symbols-outlined text-2xl">post_add</span>
+              </div>
+              <div className="space-y-1 max-w-md mx-auto">
+                <h3 className="font-sans font-bold text-base text-[#1A2614]">No Problem Statements Filed Yet</h3>
+                <p className="font-sans text-xs text-[#6B7B5E] leading-relaxed">
+                  You haven't submitted any civic challenges yet. Submit a local problem to initiate AI domain matching and statutory university lab dispatch.
+                </p>
+              </div>
+              <button
+                onClick={() => navigate('/citizen/submit-challenge')}
+                className="finanex-button-primary text-xs font-mono uppercase tracking-wider cursor-pointer inline-flex items-center gap-1.5"
+              >
+                <span className="material-symbols-outlined text-sm">add_circle</span>
+                Submit Your First Challenge
+              </button>
+            </div>
+          ) : (
+            displayedFilings.map((c, idx) => (
+              <div
+                key={c.id}
+                className="group rounded-2xl p-6 space-y-5 transition-all duration-300 hover:-translate-y-0.5 animate-slide-up"
+                style={{
+                  animationDelay: `${idx * 60}ms`,
+                  background: '#FAFAF8',
+                  border: '1px solid rgba(58,92,53,0.15)',
+                  boxShadow: '0 2px 12px rgba(45,74,45,0.06)',
+                }}
+                onMouseEnter={e => { (e.currentTarget as HTMLDivElement).style.boxShadow = '0 8px 28px rgba(45,74,45,0.12)'; (e.currentTarget as HTMLDivElement).style.borderColor = 'rgba(74,103,65,0.35)'; }}
+                onMouseLeave={e => { (e.currentTarget as HTMLDivElement).style.boxShadow = '0 2px 12px rgba(45,74,45,0.06)'; (e.currentTarget as HTMLDivElement).style.borderColor = 'rgba(58,92,53,0.15)'; }}
+              >
               {/* Card top row */}
               <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
                 <div className="space-y-2 flex-1 min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-mono text-xs font-bold" style={{ color: '#5B8FA8' }}>{c.trackingNumber}</span>
-                    <StatusStamp label={c.category} variant="neutral" size="sm" />
+                    <span className="font-mono text-xs font-bold text-[#43aeff]">
+                      {c.trackingNumber}
+                    </span>
                     <StatusStamp
                       label={c.priority}
-                      variant={c.priority === 'CRITICAL' ? 'vermilion' : c.priority === 'HIGH' ? 'copper' : 'neutral'}
+                      variant={c.priority === 'CRITICAL' ? 'vermilion' : 'copper'}
                       size="sm"
                       dot
                     />
+                    <StatusStamp label={c.category} variant="neutral" size="sm" />
+                    {c.proofAttachment && (
+                      <span className="font-mono text-[10px] text-[#43aeff] bg-[#43aeff]/10 px-2 py-0.5 rounded-full border border-[#43aeff]/30 flex items-center gap-1 font-bold">
+                        <span className="material-symbols-outlined text-xs">
+                          {c.proofAttachment.type === 'video' ? 'videocam' : 'image'}
+                        </span>
+                        Verified Proof Attached
+                      </span>
+                    )}
                   </div>
-                  <h3 className="font-sans text-lg font-bold tracking-tight leading-snug" style={{ color: '#1A2614' }}>
+                  <h3 className="font-sans text-xl font-bold tracking-tight" style={{ color: '#1A2614' }}>
                     {c.title}
                   </h3>
-                  <p className="text-xs font-mono" style={{ color: '#6B7B5E' }}>
-                    Submitting Body: <strong style={{ color: '#2C3B28' }}>{c.citizenOrigin}</strong> • Filed: {c.routingDate}
+                  <p className="font-sans text-xs leading-relaxed" style={{ color: '#2C3B28' }}>
+                    {c.description}
                   </p>
                 </div>
 
-                {/* Assigned University badge */}
-                {(c.assignedUniversity || c.matchedDepartment) && (
-                  <div className="p-3.5 rounded-xl text-xs shrink-0 min-w-[200px]"
-                    style={{ background: 'rgba(74,103,65,0.08)', border: '1px solid rgba(74,103,65,0.2)' }}
-                  >
-                    <span className="font-mono text-[10px] font-bold uppercase block mb-1" style={{ color: '#4A6741' }}>
-                      Assigned Academic Center
-                    </span>
-                    <p className="font-bold text-sm" style={{ color: '#1A2614' }}>
-                      {c.assignedUniversity || c.matchedDepartment}
-                    </p>
-                  </div>
-                )}
-              </div>
-
-              {/* Description */}
-              <p className="text-sm leading-relaxed" style={{ color: '#2C3B28' }}>
-                {c.description}
-              </p>
-
-              {/* Proof attachment row */}
-              {c.proofAttachment && (
-                <div className="flex items-center justify-between gap-3 px-4 py-3 rounded-xl"
+                {/* AI Screening card */}
+                <div
+                  className="rounded-xl p-3.5 min-w-[210px] space-y-1.5 self-start md:self-auto"
                   style={{ background: '#EDE9E3', border: '1px solid rgba(58,92,53,0.15)' }}
                 >
-                  <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-lg flex items-center justify-center"
-                      style={{ background: c.proofAttachment.type === 'video' ? 'rgba(212,134,10,0.15)' : 'rgba(91,143,168,0.15)' }}
-                    >
-                      <span className="material-symbols-outlined text-lg"
-                        style={{ color: c.proofAttachment.type === 'video' ? '#D4860A' : '#5B8FA8' }}
-                      >
-                        {c.proofAttachment.type === 'video' ? 'videocam' : 'image'}
-                      </span>
-                    </div>
-                    <div>
-                      <p className="font-mono text-xs font-bold" style={{ color: '#1A2614' }}>
-                        {c.proofAttachment.name}{' '}
-                        <span className="font-normal" style={{ color: '#6B7B5E' }}>({c.proofAttachment.size})</span>
-                      </p>
-                      <p className="font-mono text-[10px]" style={{ color: '#4A7C59' }}>
-                        ✓ Verified statutory attachment • {c.proofAttachment.type.toUpperCase()}
-                      </p>
-                    </div>
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono text-[10px] uppercase font-semibold" style={{ color: '#6B7B5E' }}>
+                      AI Triage Match
+                    </span>
+                    <span className="font-mono text-xs font-bold" style={{ color: '#4A6741' }}>
+                      {c.aiMatchScore}%
+                    </span>
                   </div>
-                  {c.proofAttachment.dataUrl && (
-                    <button
-                      onClick={() => setViewingProof(c.proofAttachment!)}
-                      className="finanex-button-secondary font-mono text-xs py-1.5 px-3 cursor-pointer"
-                    >
-                      View Proof
-                    </button>
-                  )}
+                  <p className="font-mono text-[11px] font-semibold truncate" style={{ color: '#1A2614' }}>
+                    {c.matchedDepartment}
+                  </p>
+                  <p className="font-mono text-[10px]" style={{ color: '#6B7B5E' }}>
+                    Assigned: <span style={{ color: '#1A2614' }}>{c.assignedUniversity || 'Pending Routing'}</span>
+                  </p>
                 </div>
-              )}
+              </div>
 
               {/* Lifecycle Tracker */}
               <div className="pt-1" style={{ borderTop: '1px solid rgba(58,92,53,0.1)' }}>
@@ -214,14 +233,18 @@ export const CitizenHome: React.FC = () => {
                   </button>
                 )}
                 <button
-                  onClick={() => alert(`Status for ${c.trackingNumber}: Currently in ${c.lifecycleStage.toUpperCase()} lifecycle stage.`)}
+                  onClick={() => {
+                    setNoteChallenge(c);
+                    setCitizenNoteText('');
+                  }}
                   className="finanex-button-secondary text-xs font-mono py-1.5 px-3.5 cursor-pointer"
                 >
                   Add Evidence / Notes
                 </button>
               </div>
             </div>
-          ))}
+          ))
+        )}
         </div>
       </div>
 
@@ -256,6 +279,62 @@ export const CitizenHome: React.FC = () => {
               <span>File: {viewingProof.name}</span>
               <span>Uploaded: {viewingProof.uploadedAt}</span>
             </div>
+          </div>
+        </Modal>
+      )}
+
+      {/* Add Evidence / Notes Modal */}
+      {noteChallenge && (
+        <Modal
+          isOpen={true}
+          onClose={() => setNoteChallenge(null)}
+          title={`Add Evidence / Notes: ${noteChallenge.trackingNumber}`}
+          subtitle={`Supplement field context for ${noteChallenge.title}`}
+          footer={
+            <div className="flex justify-end gap-2 font-mono text-xs">
+              <button
+                type="button"
+                onClick={() => setNoteChallenge(null)}
+                className="finanex-button-secondary py-2 px-4 cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                disabled={isSavingNote || !citizenNoteText.trim()}
+                onClick={async () => {
+                  if (!citizenNoteText.trim()) return;
+                  setIsSavingNote(true);
+                  await addChallengeNote(noteChallenge.id, citizenNoteText.trim());
+                  setIsSavingNote(false);
+                  const trackNum = noteChallenge.trackingNumber;
+                  setNoteChallenge(null);
+                  setCitizenNoteText('');
+                  setNoteToast(`Supplemental evidence / notes recorded for ${trackNum}.`);
+                  setTimeout(() => setNoteToast(''), 4000);
+                }}
+                className="finanex-button-primary py-2 px-5 font-bold uppercase cursor-pointer"
+              >
+                {isSavingNote ? 'SAVING NOTE...' : 'SAVE TO REGISTRY'}
+              </button>
+            </div>
+          }
+        >
+          <div className="space-y-3">
+            <label className="font-mono text-xs font-semibold text-[#4A6741] uppercase tracking-wider block">
+              Supplemental Evidence / Ground Progress Update *
+            </label>
+            <textarea
+              rows={4}
+              required
+              value={citizenNoteText}
+              onChange={(e) => setCitizenNoteText(e.target.value)}
+              placeholder="Describe ongoing observations, seasonal water conditions, or municipal site updates..."
+              className="w-full bg-[#030712] border border-[#3A5C35]/15 rounded-2xl p-3.5 text-xs text-white focus:outline-none focus:border-[#cf55fe] transition-all"
+            />
+            <p className="font-mono text-[11px] text-[#6B7B5E]">
+              Notes are cryptographically attached to your filing and visible to assigned academic PIs and reviewers.
+            </p>
           </div>
         </Modal>
       )}
