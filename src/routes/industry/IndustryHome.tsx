@@ -49,11 +49,11 @@ export const IndustryHome: React.FC = () => {
                 Corporate Innovation & Translation • {companyDisplay} ({divisionDisplay})
               </span>
             </div>
-            <h2 className="font-sans text-3xl sm:text-4xl text-white font-extrabold tracking-tight">
+            <h2 className="font-sans text-3xl sm:text-4xl text-[#1A2614] font-extrabold tracking-tight">
               Industry Representative <span className="finanex-gradient-text">Overview</span>
             </h2>
             <p className="font-sans text-[#2C3B28] text-sm max-w-2xl leading-relaxed">
-              Welcome back, <strong className="text-white">{user?.name || 'Industry Partner'}</strong> ({user?.designation || 'Corporate Liaison'}). Discover accredited academic research initiatives ready for private-sector co-development, technology transfer, and commercial deployment.
+              Welcome back, <strong className="text-[#1A2614]">{user?.name || 'Industry Partner'}</strong> ({user?.designation || 'Corporate Liaison'}). Discover accredited academic research initiatives ready for private-sector co-development, technology transfer, and commercial deployment.
             </p>
           </div>
           <div className="flex flex-wrap gap-2.5">
@@ -80,7 +80,7 @@ export const IndustryHome: React.FC = () => {
       <div className="space-y-5">
         <div className="flex justify-between items-end border-b border-[rgba(58,92,53,0.15)] pb-3">
           <div>
-            <h3 className="font-sans text-xl sm:text-2xl text-white font-bold tracking-tight">
+            <h3 className="font-sans text-xl sm:text-2xl text-[#1A2614] font-bold tracking-tight">
               Featured Research Seeking Industry Partners
             </h3>
             <p className="font-sans text-xs text-[#6B7B5E] mt-0.5">
@@ -109,7 +109,7 @@ export const IndustryHome: React.FC = () => {
                   </div>
                 </div>
 
-                <h4 className="font-sans text-lg text-white font-bold tracking-tight">
+                <h4 className="font-sans text-lg text-[#1A2614] font-bold tracking-tight">
                   {opp.title}
                 </h4>
                 <p className="font-sans text-xs text-[#2C3B28] leading-relaxed">
@@ -143,7 +143,7 @@ export const IndustryHome: React.FC = () => {
       <div className="space-y-5">
         <div className="flex justify-between items-end border-b border-[rgba(58,92,53,0.15)] pb-3">
           <div>
-            <h3 className="font-sans text-xl sm:text-2xl text-white font-bold tracking-tight">
+            <h3 className="font-sans text-xl sm:text-2xl text-[#1A2614] font-bold tracking-tight">
               Active Joint Alliances Ledger
             </h3>
             <p className="font-sans text-xs text-[#6B7B5E] mt-0.5">
@@ -166,7 +166,7 @@ export const IndustryHome: React.FC = () => {
                   <span className="font-mono text-xs font-bold text-[#43aeff]">{collab.code}</span>
                   <StatusStamp label={collab.stageBadge} variant="copper" size="sm" dot />
                 </div>
-                <h4 className="font-bold text-sm text-white">{collab.title}</h4>
+                <h4 className="font-bold text-sm text-[#1A2614]">{collab.title}</h4>
                 <p className="text-xs text-[#6B7B5E] mt-1">
                   Partner: <strong className="text-[#1A2614]">{collab.universityPartner}</strong> • PI: {collab.leadAcademicPI} • Liaison: <strong className="text-[#1A2614]">{collab.corporateLiaison || user?.name}</strong>
                 </p>

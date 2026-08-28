@@ -184,7 +184,7 @@ export const ProjectDetail: React.FC = () => {
             <span className="material-symbols-outlined text-base">check_circle</span>
             {notification}
           </span>
-          <button onClick={() => setNotification('')} className="text-white hover:opacity-75">✕</button>
+          <button onClick={() => setNotification('')} className="text-[#10b981] hover:opacity-75">✕</button>
         </div>
       )}
 
@@ -286,7 +286,7 @@ export const ProjectDetail: React.FC = () => {
                 {project.testingLogs.map((log) => (
                   <div key={log.id} className="p-4 rounded-2xl border border-[rgba(58,92,53,0.15)] bg-white/[0.02] text-xs space-y-1.5">
                     <div className="flex justify-between font-mono">
-                      <span className="font-bold text-white">{log.logId} • {log.date}</span>
+                      <span className="font-bold text-[#1A2614]">{log.logId} • {log.date}</span>
                       <StatusStamp label={log.status} variant={log.status === 'PASSED' ? 'green' : 'copper'} size="sm" />
                     </div>
                     <p className="text-[#2C3B28] leading-relaxed">{log.notes}</p>

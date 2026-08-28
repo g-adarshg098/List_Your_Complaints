@@ -85,7 +85,7 @@ export const BrowseOpportunities: React.FC = () => {
                 Corporate Co-Development Portal • {companyDisplay}
               </span>
             </div>
-            <h2 className="font-sans text-3xl sm:text-4xl text-white font-extrabold tracking-tight">
+            <h2 className="font-sans text-3xl sm:text-4xl text-[#1A2614] font-extrabold tracking-tight">
               Browse Research <span className="finanex-gradient-text">Opportunities</span>
             </h2>
             <p className="font-sans text-[#2C3B28] text-sm max-w-2xl leading-relaxed">
@@ -93,7 +93,7 @@ export const BrowseOpportunities: React.FC = () => {
             </p>
           </div>
           <div className="font-mono text-xs text-[#2C3B28] bg-white/[0.03] px-4 py-2 rounded-2xl border border-[rgba(58,92,53,0.15)] shadow-sm">
-            Showing <strong className="text-white">{filteredOpportunities.length}</strong> of {opportunities.length} Opportunities
+            Showing <strong className="text-[#1A2614]">{filteredOpportunities.length}</strong> of {opportunities.length} Opportunities
           </div>
         </div>
       </div>
@@ -104,7 +104,7 @@ export const BrowseOpportunities: React.FC = () => {
             <span className="material-symbols-outlined text-base">check_circle</span>
             {notification}
           </span>
-          <button onClick={() => setNotification('')} className="text-white hover:opacity-75">✕</button>
+          <button onClick={() => setNotification('')} className="text-[#10b981] hover:opacity-75">✕</button>
         </div>
       )}
 
@@ -194,7 +194,7 @@ export const BrowseOpportunities: React.FC = () => {
                 </div>
 
                 <div>
-                  <h3 className="font-sans text-xl text-white font-bold tracking-tight">
+                  <h3 className="font-sans text-xl text-[#1A2614] font-bold tracking-tight">
                     {opp.title}
                   </h3>
                   <p className="font-sans text-sm text-[#2C3B28] mt-1 leading-relaxed">
@@ -229,7 +229,7 @@ export const BrowseOpportunities: React.FC = () => {
                   <span className="font-mono text-[10px] text-[#6B7B5E] uppercase block font-semibold">
                     Originating Lab
                   </span>
-                  <p className="font-bold text-xs text-white mt-0.5">{opp.institution}</p>
+                  <p className="font-bold text-xs text-[#1A2614] mt-0.5">{opp.institution}</p>
                   <p className="text-[11px] text-[#6B7B5E]">PI: {opp.leadPI}</p>
                 </div>
 
@@ -270,18 +270,18 @@ export const BrowseOpportunities: React.FC = () => {
       >
         <div className="space-y-4">
           <div className="p-3.5 rounded-2xl bg-white/[0.03] border border-[rgba(58,92,53,0.15)] text-xs">
-            <p className="font-bold text-white text-sm">{selectedOpp?.title}</p>
+            <p className="font-bold text-[#1A2614] text-sm">{selectedOpp?.title}</p>
             <p className="text-[#6B7B5E] mt-1">{selectedOpp?.institution} • Lead: {selectedOpp?.leadPI}</p>
           </div>
 
           <div className="grid grid-cols-2 gap-3 text-xs">
             <div>
               <span className="font-mono text-[10px] text-[#6B7B5E] uppercase block font-semibold">Corporate Entity</span>
-              <p className="font-bold text-white mt-0.5">{companyDisplay}</p>
+              <p className="font-bold text-[#1A2614] mt-0.5">{companyDisplay}</p>
             </div>
             <div>
               <span className="font-mono text-[10px] text-[#6B7B5E] uppercase block font-semibold">Liaison Officer</span>
-              <p className="font-bold text-white mt-0.5">{user?.name || 'Corporate Representative'}</p>
+              <p className="font-bold text-[#1A2614] mt-0.5">{user?.name || 'Corporate Representative'}</p>
             </div>
           </div>
 

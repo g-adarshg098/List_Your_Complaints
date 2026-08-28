@@ -80,7 +80,7 @@ export const MyProjects: React.FC = () => {
             <span className="material-symbols-outlined text-base">check_circle</span>
             {notification}
           </span>
-          <button onClick={() => setNotification('')} className="text-white hover:opacity-75">✕</button>
+          <button onClick={() => setNotification('')} className="text-[#10b981] hover:opacity-75">✕</button>
         </div>
       )}
 

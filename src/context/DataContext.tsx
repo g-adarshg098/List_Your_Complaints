@@ -161,10 +161,10 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
     submittedBy?: string;
     proofAttachment?: Challenge['proofAttachment'];
   }): Challenge => {
-    const nextSeq = challenges.length + 8950;
-    const trackingNumber = `CH-2026-${nextSeq}`;
+    const uid = crypto.randomUUID();
+    const trackingNumber = `CH-2026-${uid.replace(/-/g, '').slice(0, 8).toUpperCase()}`;
     const newChallenge: Challenge = {
-      id: `ch-${Date.now()}`,
+      id: uid,
       trackingNumber,
       title: data.title,
       description: data.description,

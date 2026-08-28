@@ -251,14 +251,14 @@ export const UniversityHome: React.FC = () => {
 
         {/* Industry Co-Development Inquiries */}
         <div className="rounded-2xl ss-card p-6 shadow-[0_2px_12px_rgba(45,74,45,0.08)]">
-          <h4 className="font-sans text-base text-white font-bold border-b border-[rgba(58,92,53,0.15)] pb-3 mb-4 flex items-center justify-between">
+          <h4 className="font-sans text-base text-[#1A2614] font-bold border-b border-[rgba(58,92,53,0.15)] pb-3 mb-4 flex items-center justify-between">
             <span>Recent Industry Inquiries</span>
             <span className="font-mono text-xs text-[#f59e0b] bg-[#f59e0b]/10 px-2 py-0.5 rounded-full border border-[#f59e0b]/30">ACTIVE ALLIANCES</span>
           </h4>
           <div className="space-y-3 font-sans text-xs">
             <div className="p-3 rounded-2xl border border-[rgba(58,92,53,0.15)] bg-white/[0.02] flex justify-between items-center">
               <div>
-                <p className="font-bold text-white text-sm">Apex Industrial Consortia</p>
+                <p className="font-bold text-[#1A2614] text-sm">Apex Industrial Consortia</p>
                 <p className="text-[#6B7B5E] mt-0.5">Expressed interest in Solar Desalination Prototyping</p>
               </div>
               <button
@@ -270,7 +270,7 @@ export const UniversityHome: React.FC = () => {
             </div>
             <div className="p-3 rounded-2xl border border-[rgba(58,92,53,0.15)] bg-white/[0.02] flex justify-between items-center">
               <div>
-                <p className="font-bold text-white text-sm">GridDynamics Energy Partners</p>
+                <p className="font-bold text-[#1A2614] text-sm">GridDynamics Energy Partners</p>
                 <p className="text-[#6B7B5E] mt-0.5">Requested telemetry data package for clean power translation</p>
               </div>
               <button
@@ -309,7 +309,7 @@ export const UniversityHome: React.FC = () => {
       >
         <div className="space-y-4">
           <div className="p-3.5 rounded-2xl bg-white/[0.03] border border-[rgba(58,92,53,0.15)] text-xs">
-            <p className="font-bold text-white text-sm mb-1">{selectedChallenge?.title}</p>
+            <p className="font-bold text-[#1A2614] text-sm mb-1">{selectedChallenge?.title}</p>
             <p className="text-[#6B7B5E] leading-relaxed">{selectedChallenge?.description}</p>
           </div>
 
@@ -339,7 +339,7 @@ export const UniversityHome: React.FC = () => {
           </div>
 
           <div className="p-3.5 rounded-2xl bg-white/[0.02] border border-[rgba(58,92,53,0.15)] font-mono text-[11px] text-[#6B7B5E]">
-            ℹ️ Forming this team will transition the challenge status to <strong className="text-white">TEAM_FORMED</strong> and instantiate a new Kanban tracking card.
+            ℹ️ Forming this team will transition the challenge status to <strong className="text-[#1A2614]">TEAM_FORMED</strong> and instantiate a new Kanban tracking card.
           </div>
         </div>
       </Modal>

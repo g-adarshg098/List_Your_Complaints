@@ -131,7 +131,7 @@ export const SubmitChallenge: React.FC = () => {
               Public Problem Intake • {civicBodyDisplay}
             </span>
           </div>
-          <h2 className="font-sans text-3xl sm:text-4xl text-white font-extrabold tracking-tight">
+          <h2 className="font-sans text-3xl sm:text-4xl text-[#1A2614] font-extrabold tracking-tight">
             File Civic <span className="finanex-gradient-text">Problem Statement</span>
           </h2>
           <p className="font-sans text-[#2C3B28] text-sm max-w-2xl leading-relaxed">
@@ -159,11 +159,11 @@ export const SubmitChallenge: React.FC = () => {
       {/* Structured Intake Form */}
       <form onSubmit={handleSubmit} className="rounded-2xl ss-card p-6 md:p-8 space-y-6 shadow-[0_4px_20px_rgba(45,74,45,0.1)]">
         <div className="border-b border-[rgba(58,92,53,0.15)] pb-4">
-          <h3 className="font-sans text-xl text-white font-bold tracking-tight">
+          <h3 className="font-sans text-xl text-[#1A2614] font-bold tracking-tight">
             Statutory Problem Definition Form
           </h3>
           <p className="text-xs text-[#6B7B5E] mt-1">
-            Filing Representative: <strong className="text-white">{user?.name || 'Citizen Delegate'}</strong> ({civicBodyDisplay})
+            Filing Representative: <strong className="text-[#1A2614]">{user?.name || 'Citizen Delegate'}</strong> ({civicBodyDisplay})
           </p>
         </div>
 

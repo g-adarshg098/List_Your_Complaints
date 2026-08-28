@@ -191,7 +191,7 @@ export const AssignedChallenges: React.FC = () => {
             <span className="material-symbols-outlined text-base">check_circle</span>
             {notification}
           </span>
-          <button onClick={() => setNotification('')} className="text-white hover:opacity-75">✕</button>
+          <button onClick={() => setNotification('')} className="text-[#10b981] hover:opacity-75">✕</button>
         </div>
       )}
 
@@ -238,7 +238,7 @@ export const AssignedChallenges: React.FC = () => {
           </select>
 
           <span className="font-mono text-xs text-[#6B7B5E] ml-2">
-            Showing <strong className="text-white">{filtered.length}</strong> of {scopedChallenges.length}
+            Showing <strong className="text-[#1A2614]">{filtered.length}</strong> of {scopedChallenges.length}
           </span>
         </div>
       </div>
@@ -277,7 +277,7 @@ export const AssignedChallenges: React.FC = () => {
       >
         <div className="space-y-4">
           <div className="p-3.5 rounded-2xl bg-white/[0.03] border border-[rgba(58,92,53,0.15)] text-xs">
-            <p className="font-bold text-white text-sm mb-1">{selectedChallenge?.title}</p>
+            <p className="font-bold text-[#1A2614] text-sm mb-1">{selectedChallenge?.title}</p>
             <p className="text-[#6B7B5E] leading-relaxed">{selectedChallenge?.description}</p>
           </div>
 
@@ -328,9 +328,9 @@ export const AssignedChallenges: React.FC = () => {
       >
         <div className="space-y-4">
           <div className="p-4 rounded-2xl border border-[rgba(58,92,53,0.15)] bg-white/[0.02] text-xs space-y-2">
-            <p className="text-white leading-relaxed">{selectedChallenge?.description}</p>
+            <p className="text-[#2C3B28] leading-relaxed">{selectedChallenge?.description}</p>
             <div className="pt-3 border-t border-[rgba(58,92,53,0.15)] flex justify-between font-mono text-[11px] text-[#6B7B5E]">
-              <span>Origin: <strong className="text-white">{selectedChallenge?.citizenOrigin}</strong></span>
+              <span>Origin: <strong className="text-[#1A2614]">{selectedChallenge?.citizenOrigin}</strong></span>
               <span>AI Match: <strong className="text-[#10b981]">{selectedChallenge?.aiMatchScore}%</strong></span>
             </div>
           </div>
@@ -343,7 +343,7 @@ export const AssignedChallenges: React.FC = () => {
                   <span className="material-symbols-outlined text-[#cf55fe] text-lg">
                     {selectedChallenge.proofAttachment.type === 'video' ? 'videocam' : 'image'}
                   </span>
-                  <span className="font-mono text-xs font-bold text-white">
+                  <span className="font-mono text-xs font-bold text-[#1A2614]">
                     Ground Proof Attachment: {selectedChallenge.proofAttachment.name}
                   </span>
                 </div>
@@ -375,7 +375,7 @@ export const AssignedChallenges: React.FC = () => {
           )}
 
           <div>
-            <h4 className="font-mono text-xs font-bold text-white uppercase mb-2">Lifecycle Position</h4>
+            <h4 className="font-mono text-xs font-bold text-[#1A2614] uppercase mb-2">Lifecycle Position</h4>
             <LifecycleTracker currentStage={selectedChallenge?.lifecycleStage || 'university'} />
           </div>
         </div>

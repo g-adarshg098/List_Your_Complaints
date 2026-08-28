@@ -77,7 +77,7 @@ export const MyCollaborations: React.FC = () => {
             <span className="material-symbols-outlined text-base">check_circle</span>
             {notification}
           </span>
-          <button onClick={() => setNotification('')} className="text-white hover:opacity-75">✕</button>
+          <button onClick={() => setNotification('')} className="text-[#10b981] hover:opacity-75">✕</button>
         </div>
       )}
 
@@ -121,13 +121,13 @@ export const MyCollaborations: React.FC = () => {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
                 <div className="p-4 rounded-2xl bg-white/[0.02] border border-[rgba(58,92,53,0.15)] space-y-1">
                   <span className="font-mono text-[10px] text-[#cf55fe] uppercase font-bold block">Current Joint Milestone</span>
-                  <p className="font-bold text-white text-sm">{collab.nextMilestone}</p>
+                  <p className="font-bold text-[#1A2614] text-sm">{collab.nextMilestone}</p>
                   <p className="font-mono text-xs text-[#6B7B5E]">Target Delivery: {collab.nextMilestoneDate}</p>
                 </div>
 
                 <div className="p-4 rounded-2xl bg-white/[0.02] border border-[rgba(58,92,53,0.15)] space-y-1">
                   <span className="font-mono text-[10px] text-[#43aeff] uppercase font-bold block">Statutory Governance</span>
-                  <p className="font-bold text-white text-sm">Bi-Weekly Directorate Audit Protocol</p>
+                  <p className="font-bold text-[#1A2614] text-sm">Bi-Weekly Directorate Audit Protocol</p>
                   <p className="text-[#6B7B5E] font-sans">Next joint review cycle on schedule</p>
                 </div>
               </div>

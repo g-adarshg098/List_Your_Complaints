@@ -46,7 +46,7 @@ export const ChallengeQueue: React.FC = () => {
             <span className="font-mono text-xs font-bold text-[#43aeff]">{item.trackingNumber}</span>
             <span className="font-mono text-[10px] text-[#6B7B5E]">• {item.routingDate}</span>
           </div>
-          <p className="font-bold text-white text-sm">{item.title}</p>
+          <p className="font-bold text-[#1A2614] text-sm">{item.title}</p>
           <p className="text-xs text-[#2C3B28] leading-relaxed line-clamp-2">{item.description}</p>
           <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
             <p className="text-[11px] font-mono text-[#6B7B5E]">Origin: <strong className="text-[#1A2614]">{item.citizenOrigin}</strong></p>
@@ -149,7 +149,7 @@ export const ChallengeQueue: React.FC = () => {
                 Statutory Moderation & Triage • {directorateDisplay}
               </span>
             </div>
-            <h2 className="font-sans text-3xl sm:text-4xl text-white font-extrabold tracking-tight">
+            <h2 className="font-sans text-3xl sm:text-4xl text-[#1A2614] font-extrabold tracking-tight">
               Challenge Moderation <span className="finanex-gradient-text">Queue</span>
             </h2>
             <p className="font-sans text-[#2C3B28] text-sm max-w-2xl leading-relaxed">
@@ -168,7 +168,7 @@ export const ChallengeQueue: React.FC = () => {
             <span className="material-symbols-outlined text-base">check_circle</span>
             {notification}
           </span>
-          <button onClick={() => setNotification('')} className="text-white hover:opacity-75">✕</button>
+          <button onClick={() => setNotification('')} className="text-[#10b981] hover:opacity-75">✕</button>
         </div>
       )}
 

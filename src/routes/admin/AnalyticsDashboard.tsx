@@ -169,7 +169,7 @@ export const AnalyticsDashboard: React.FC = () => {
       {notification && (
         <div className="p-4 rounded-2xl bg-[#10b981]/15 border border-[#10b981]/40 text-[#10b981] font-mono text-xs flex items-center justify-between shadow-[0_0_20px_rgba(16,185,129,0.2)]">
           <span>✔ {notification}</span>
-          <button onClick={() => setNotification('')} className="text-white hover:opacity-75">✕</button>
+          <button onClick={() => setNotification('')} className="text-[#10b981] hover:opacity-75">✕</button>
         </div>
       )}
 
@@ -180,7 +180,7 @@ export const AnalyticsDashboard: React.FC = () => {
       <div className="rounded-2xl ss-card p-6 md:p-8 space-y-6 shadow-[0_2px_12px_rgba(45,74,45,0.08)]">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-2 border-b border-[rgba(58,92,53,0.15)] pb-4">
           <div>
-            <h3 className="font-sans text-xl text-white font-bold tracking-tight">
+            <h3 className="font-sans text-xl text-[#1A2614] font-bold tracking-tight">
               Citizen Intakes vs. Academic Resolutions
             </h3>
             <p className="font-sans text-xs text-[#6B7B5E] mt-0.5">
@@ -231,14 +231,14 @@ export const AnalyticsDashboard: React.FC = () => {
       {/* Sector Distribution Breakdown */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="rounded-2xl ss-card p-6 space-y-4 shadow-[0_2px_12px_rgba(45,74,45,0.08)]">
-          <h3 className="font-sans text-lg text-white font-bold border-b border-[rgba(58,92,53,0.15)] pb-3">
+          <h3 className="font-sans text-lg text-[#1A2614] font-bold border-b border-[rgba(58,92,53,0.15)] pb-3">
             Domain Sector Allocation Matrix
           </h3>
           <div className="space-y-4 font-sans text-xs">
             {ANALYTICS_SECTORS.map((sec) => (
               <div key={sec.name} className="space-y-1.5">
                 <div className="flex justify-between font-mono text-xs">
-                  <span className="font-bold text-white">{sec.name}</span>
+                  <span className="font-bold text-[#1A2614]">{sec.name}</span>
                   <span className="text-[#6B7B5E]">{sec.count} Projects ({sec.percentage}%)</span>
                 </div>
                 <div className="w-full h-2 bg-white/[0.04] rounded-full overflow-hidden border border-[rgba(58,92,53,0.1)]">
@@ -254,13 +254,13 @@ export const AnalyticsDashboard: React.FC = () => {
 
         {/* Translation Speed Gauge Card */}
         <div className="rounded-2xl ss-card p-6 space-y-4 shadow-[0_2px_12px_rgba(45,74,45,0.08)]">
-          <h3 className="font-sans text-lg text-white font-bold border-b border-[rgba(58,92,53,0.15)] pb-3">
+          <h3 className="font-sans text-lg text-[#1A2614] font-bold border-b border-[rgba(58,92,53,0.15)] pb-3">
             Statutory Velocity Indicators
           </h3>
           <div className="space-y-3.5 text-xs font-sans">
             <div className="p-4 rounded-2xl bg-white/[0.02] border border-[rgba(58,92,53,0.15)] flex justify-between items-center">
               <div>
-                <p className="font-bold text-white text-sm">Average AI Triage Velocity</p>
+                <p className="font-bold text-[#1A2614] text-sm">Average AI Triage Velocity</p>
                 <p className="text-[#6B7B5E] mt-0.5">Inbound filing to department allocation</p>
               </div>
               <span className="font-mono text-base text-[#10b981] font-bold">14.2 Hours</span>
@@ -268,7 +268,7 @@ export const AnalyticsDashboard: React.FC = () => {
 
             <div className="p-4 rounded-2xl bg-white/[0.02] border border-[rgba(58,92,53,0.15)] flex justify-between items-center">
               <div>
-                <p className="font-bold text-white text-sm">Academic Teaming Lead Time</p>
+                <p className="font-bold text-[#1A2614] text-sm">Academic Teaming Lead Time</p>
                 <p className="text-[#6B7B5E] mt-0.5">Routing to squad charter stamping</p>
               </div>
               <span className="font-mono text-base text-[#43aeff] font-bold">6.8 Days</span>
@@ -276,7 +276,7 @@ export const AnalyticsDashboard: React.FC = () => {
 
             <div className="p-4 rounded-2xl bg-white/[0.02] border border-[rgba(58,92,53,0.15)] flex justify-between items-center">
               <div>
-                <p className="font-bold text-white text-sm">Industry Translation Match Rate</p>
+                <p className="font-bold text-[#1A2614] text-sm">Industry Translation Match Rate</p>
                 <p className="text-[#6B7B5E] mt-0.5">Proposals transitioned to corporate LOI</p>
               </div>
               <span className="font-mono text-base text-[#cf55fe] font-bold">78.4%</span>
@@ -287,7 +287,7 @@ export const AnalyticsDashboard: React.FC = () => {
 
       {/* University Participation Rankings Ledger */}
       <div className="space-y-5">
-        <h3 className="font-sans text-xl text-white font-bold border-b border-[rgba(58,92,53,0.15)] pb-3">
+        <h3 className="font-sans text-xl text-[#1A2614] font-bold border-b border-[rgba(58,92,53,0.15)] pb-3">
           University Participation & Research Throughput Ledger
         </h3>
         <LedgerTable

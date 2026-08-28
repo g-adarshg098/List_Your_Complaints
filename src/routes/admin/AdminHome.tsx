@@ -76,7 +76,7 @@ export const AdminHome: React.FC = () => {
       accessor: (item) => (
         <div>
           <span className="font-mono text-xs font-bold text-[#43aeff] block">{item.trackingNumber}</span>
-          <span className="font-bold text-white text-sm">{item.title}</span>
+          <span className="font-bold text-[#1A2614] text-sm">{item.title}</span>
           <p className="text-xs text-[#6B7B5E] mt-0.5">Submitter: {item.citizenOrigin}</p>
         </div>
       ),
@@ -130,11 +130,11 @@ export const AdminHome: React.FC = () => {
                 Directorate General • {directorateDisplay} ({branchDisplay})
               </span>
             </div>
-            <h2 className="font-sans text-3xl sm:text-4xl text-white font-extrabold tracking-tight">
+            <h2 className="font-sans text-3xl sm:text-4xl text-[#1A2614] font-extrabold tracking-tight">
               Registry <span className="finanex-gradient-text">Overview</span>
             </h2>
             <p className="font-sans text-[#2C3B28] text-sm max-w-2xl leading-relaxed">
-              Welcome back, <strong className="text-white">{user?.name || 'Administrator'}</strong> ({user?.designation || 'Directorate Registrar'}). Macro telemetry of national societal innovation pipelines, citizen intakes, and academic-industry translation metrics.
+              Welcome back, <strong className="text-[#1A2614]">{user?.name || 'Administrator'}</strong> ({user?.designation || 'Directorate Registrar'}). Macro telemetry of national societal innovation pipelines, citizen intakes, and academic-industry translation metrics.
             </p>
           </div>
           <div className="flex flex-wrap gap-2.5">
@@ -160,7 +160,7 @@ export const AdminHome: React.FC = () => {
             <span className="material-symbols-outlined text-base">check_circle</span>
             {notification}
           </span>
-          <button onClick={() => setNotification('')} className="text-white hover:opacity-75">✕</button>
+          <button onClick={() => setNotification('')} className="text-[#10b981] hover:opacity-75">✕</button>
         </div>
       )}
 
@@ -171,7 +171,7 @@ export const AdminHome: React.FC = () => {
       <div className="space-y-5">
         <div className="flex justify-between items-end border-b border-[rgba(58,92,53,0.15)] pb-3">
           <div>
-            <h3 className="font-sans text-xl sm:text-2xl text-white font-bold tracking-tight">
+            <h3 className="font-sans text-xl sm:text-2xl text-[#1A2614] font-bold tracking-tight">
               Recent Statutory Filings Ledger
             </h3>
             <p className="font-sans text-xs text-[#6B7B5E] mt-0.5">
